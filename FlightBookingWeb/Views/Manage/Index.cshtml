@@ -1,0 +1,315 @@
+﻿@model FlightBookingWeb.Models.IndexViewModel
+@{
+    ViewBag.Title = "Hồ sơ của tôi";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .profile-container {
+        margin-top: 80px;
+        margin-bottom: 50px;
+    }
+
+    .profile-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        overflow: hidden;
+        border: none;
+        margin-bottom: 20px;
+    }
+
+    .profile-sidebar {
+        text-align: center;
+        padding: 30px 20px;
+        background: linear-gradient(180deg, #fff 0%, #fff0f5 100%);
+    }
+
+    .avatar-wrapper {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 15px;
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #fff;
+        box-shadow: 0 5px 15px rgba(217, 27, 127, 0.2);
+    }
+
+    .btn-change-avatar {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: #d91b7f;
+        color: #fff;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        border: 2px solid #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .btn-change-avatar:hover {
+            background: #b01566;
+            transform: scale(1.1);
+        }
+
+    .user-name {
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 5px;
+        font-size: 1.2em;
+    }
+
+    .user-role {
+        color: #888;
+        font-size: 0.9em;
+        margin-bottom: 20px;
+    }
+
+    .profile-content {
+        padding: 30px;
+    }
+
+    .section-title {
+        color: #d91b7f;
+        font-weight: 700;
+        font-size: 16px;
+        border-bottom: 2px solid #fce4ec;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .info-group {
+        display: flex;
+        margin-bottom: 15px;
+        align-items: center;
+    }
+
+    .info-label {
+        width: 150px;
+        font-weight: 600;
+        color: #555;
+    }
+
+    .info-value {
+        flex: 1;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .badge-on {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .badge-off {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .btn-action {
+        padding: 6px 15px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none !important;
+        display: inline-block;
+        transition: 0.2s;
+        border: 1px solid transparent;
+    }
+
+    .btn-outline-pink {
+        color: #d91b7f;
+        border-color: #d91b7f;
+        background: transparent;
+    }
+
+        .btn-outline-pink:hover {
+            background: #d91b7f;
+            color: #fff;
+        }
+
+    .btn-solid-pink {
+        background: #d91b7f;
+        color: #fff;
+    }
+
+        .btn-solid-pink:hover {
+            background: #b01566;
+            color: #fff;
+        }
+
+    #avatarUpload {
+        display: none;
+    }
+</style>
+
+<div class="container profile-container">
+
+    @if (!string.IsNullOrEmpty(ViewBag.StatusMessage))
+    {
+        <div class="alert alert-success alert-dismissible" style="border-radius: 10px;">
+            <button type="button" class="close" data-dismiss="alert">&times;</button>
+            <i class="glyphicon glyphicon-check"></i> @ViewBag.StatusMessage
+        </div>
+    }
+
+    @if (TempData["AvatarMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible" style="border-radius: 10px; background-color: #e8f5e9; color: #2e7d32; border-color: #c8e6c9;">
+            <button type="button" class="close" data-dismiss="alert">&times;</button>
+            <i class="glyphicon glyphicon-picture"></i> @TempData["AvatarMessage"]
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="profile-card profile-sidebar">
+                @using (Html.BeginForm("ChangeAvatar", "Manage", FormMethod.Post, new { enctype = "multipart/form-data", id = "avatarForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="avatar-wrapper">
+                        <img src="@(string.IsNullOrEmpty(Model.AvatarUrl) ? "https://placehold.co/150x150/d91b7f/fff?text=" + User.Identity.Name.Substring(0,1) : Model.AvatarUrl)"
+                             class="profile-avatar" id="avatarPreview">
+
+                        <label for="avatarUpload" class="btn-change-avatar" title="Đổi ảnh đại diện">
+                            <i class="glyphicon glyphicon-camera"></i>
+                        </label>
+                        <input type="file" name="avatarFile" id="avatarUpload" accept="image/*" onchange="document.getElementById('avatarForm').submit();" />
+                    </div>
+                }
+
+                <div class="user-name">@User.Identity.Name</div>
+                <div class="user-role">Thành viên thân thiết</div>
+
+                <hr style="margin: 20px 0; border-top: 1px dashed #ddd;" />
+
+                <div class="row text-center">
+                    <div class="col-xs-6" style="border-right: 1px solid #eee;">
+                        <h4 style="color: #d91b7f; font-weight:800; margin:0;">0</h4>
+                        <small style="color:#888;">Vé đã đặt</small>
+                    </div>
+                    <div class="col-xs-6">
+                        <h4 style="color: #d91b7f; font-weight:800; margin:0;">0</h4>
+                        <small style="color:#888;">Điểm thưởng</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="profile-card profile-content">
+
+                <h4 class="section-title"><i class="glyphicon glyphicon-user"></i> Thông tin tài khoản</h4>
+                <div class="info-group">
+                    <div class="info-label">Email:</div>
+                    <div class="info-value">@User.Identity.Name</div>
+                </div>
+                <div class="info-group">
+                    <div class="info-label">Số điện thoại:</div>
+                    <div class="info-value">
+                        @(Model.PhoneNumber ?? "Chưa cập nhật")
+                    </div>
+                    <div style="margin-left: auto;">
+                        @if (Model.PhoneNumber != null)
+                        {
+                            using (Html.BeginForm("RemovePhoneNumber", "Manage", FormMethod.Post, new { style = "display:inline;" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-xs btn-default" title="Xóa SĐT"><i class="glyphicon glyphicon-trash"></i></button>
+                            }
+                            @Html.ActionLink("Sửa", "AddPhoneNumber", null, new { @class = "btn-action btn-outline-pink" })
+                        }
+                        else
+                        {
+                            @Html.ActionLink("+ Thêm SĐT", "AddPhoneNumber", null, new { @class = "btn-action btn-solid-pink" })
+                        }
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px dashed #eee; margin: 25px 0;">
+
+                <h4 class="section-title"><i class="glyphicon glyphicon-lock"></i> Bảo mật & Đăng nhập</h4>
+
+                <div class="info-group">
+                    <div class="info-label">Mật khẩu:</div>
+                    <div class="info-value">**********</div>
+                    <div style="margin-left: auto;">
+                        @if (Model.HasPassword)
+                        {
+                            @Html.ActionLink("Đổi mật khẩu", "ChangePassword", null, new { @class = "btn-action btn-outline-pink" })
+                        }
+                        else
+                        {
+                            @Html.ActionLink("Tạo mật khẩu", "SetPassword", null, new { @class = "btn-action btn-solid-pink" })
+                        }
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Liên kết ngoài:</div>
+                    <div class="info-value">
+                        @Model.Logins.Count dịch vụ đã kết nối
+                    </div>
+                    <div style="margin-left: auto;">
+                        @Html.ActionLink("Quản lý liên kết", "ManageLogins", null, new { @class = "btn-action btn-outline-pink" })
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Xác thực 2 lớp:</div>
+                    <div class="info-value">
+                        @if (Model.TwoFactor)
+                        {
+                            <span class="status-badge badge-on">Đang bật</span>
+                        }
+                        else
+                        {
+                            <span class="status-badge badge-off">Đang tắt</span>
+                        }
+                    </div>
+                    <div style="margin-left: auto;">
+                        @if (Model.TwoFactor)
+                        {
+                            using (Html.BeginForm("DisableTwoFactorAuthentication", "Manage", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-action btn-outline-pink">Tắt</button>
+                            }
+                        }
+                        else
+                        {
+                            using (Html.BeginForm("EnableTwoFactorAuthentication", "Manage", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-action btn-solid-pink">Bật</button>
+                            }
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

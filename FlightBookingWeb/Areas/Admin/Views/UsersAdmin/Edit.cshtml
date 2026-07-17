@@ -1,0 +1,41 @@
+﻿@model FlightBookingWeb.Models.ApplicationUser
+@{
+    ViewBag.Title = "Sửa Quyền Người Dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+    <h4 class="section-title-center" style="margin-top: -15px; color: #888;">@Model.Email</h4>
+
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="admin-form-box">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.Id)
+                    @Html.HiddenFor(model => model.Email)
+                    @Html.HiddenFor(model => model.PasswordHash)
+                    @Html.HiddenFor(model => model.SecurityStamp)
+                    @Html.HiddenFor(model => model.UserName)
+                    <div class="form-group">
+                        <label class="control-label form-label">Quyền (Role)</label>
+                        @Html.DropDownList("RoleName", (SelectList)ViewBag.RoleName, new { @class = "form-control" })
+                    </div>
+
+                    <div class="form-group search-button-row" style="margin-top: 25px;">
+                        <div class="text-right actions-right">
+                            @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn-back" })
+                            <button type="submit" class="btn btn-create">Lưu thay đổi</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,91 @@
+﻿@model FlightBookingWeb.Models.Voucher
+
+@{
+    ViewBag.Title = "Tạo Voucher Mới";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="admin-form-box">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Mã Voucher (Code)</label>
+                        @Html.EditorFor(m => m.Code, new { htmlAttributes = new { @class = "form-control", placeholder = "VD: DINO50", style = "text-transform: uppercase; font-weight: bold;" } })
+                        @Html.ValidationMessageFor(m => m.Code, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Mô tả ngắn</label>
+                        @Html.EditorFor(m => m.Description, new { htmlAttributes = new { @class = "form-control", placeholder = "VD: Giảm 50k cho đơn từ 1 triệu" } })
+                        @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Số lượng phát hành</label>
+                        @Html.EditorFor(m => m.Quantity, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                        @Html.ValidationMessageFor(m => m.Quantity, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <div class="checkbox" style="margin-top: 30px;">
+                            <label style="font-weight: 600; color: #d91b7f;">
+                                @Html.CheckBoxFor(m => m.IsActive, new { @checked = "checked" }) Kích hoạt ngay lập tức
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Giá trị giảm</label>
+                                @Html.EditorFor(m => m.DiscountValue, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "VD: 10 hoặc 50000" } })
+                                @Html.ValidationMessageFor(m => m.DiscountValue, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Loại giảm</label>
+                                @Html.DropDownListFor(m => m.IsPercentage, new List<SelectListItem> {
+                                    new SelectListItem { Text = "Theo Phần trăm (%)", Value = "true" },
+                                    new SelectListItem { Text = "Theo Tiền mặt (VND)", Value = "false" }
+                                }, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Giảm tối đa (Nếu theo %)</label>
+                        @Html.EditorFor(m => m.MaxDiscountAmount, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Để 0 nếu không giới hạn" } })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Đơn hàng tối thiểu</label>
+                        @Html.EditorFor(m => m.MinOrderAmount, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Ngày hết hạn</label>
+                        @Html.EditorFor(m => m.ExpiryDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                        @Html.ValidationMessageFor(m => m.ExpiryDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-right">
+                @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn-back" })
+                <input type="submit" value="Tạo mới" class="btn btn-create" />
+            </div>
+        }
+    </div>
+</div>
+@section Scripts { @Scripts.Render("~/bundles/jqueryval") }

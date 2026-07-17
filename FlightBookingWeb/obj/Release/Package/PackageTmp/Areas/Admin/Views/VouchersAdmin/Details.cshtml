@@ -1,0 +1,69 @@
+﻿@model FlightBookingWeb.Models.Voucher
+
+@{
+    ViewBag.Title = "Chi tiết Voucher";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="admin-form-box">
+
+                <div class="text-center" style="margin-bottom: 30px;">
+                    <h2 style="color: #d91b7f; font-weight: 800; border: 2px dashed #d91b7f; display: inline-block; padding: 10px 30px; border-radius: 8px;">
+                        @Model.Code
+                    </h2>
+                    <p style="margin-top: 10px; color: #777;">@Model.Description</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Giá trị giảm</label>
+                            <div class="detail-value">
+                                @(Model.IsPercentage ? Model.DiscountValue + "%" : Model.DiscountValue.ToString("N0") + " VND")
+                            </div>
+                        </div>
+                        <div class="detail-info-group">
+                            <label class="detail-label">Giảm tối đa</label>
+                            <div class="detail-value" style="font-size: 1.1em;">
+                                @(Model.MaxDiscountAmount > 0 ? Model.MaxDiscountAmount.ToString("N0") + " VND" : "Không giới hạn")
+                            </div>
+                        </div>
+                        <div class="detail-info-group">
+                            <label class="detail-label">Trạng thái</label>
+                            <div class="detail-value" style="font-size: 1.1em;">
+                                @(Model.IsActive ? "Đang hoạt động" : "Đã tắt")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Đơn tối thiểu</label>
+                            <div class="detail-value">@Model.MinOrderAmount.ToString("N0") VND</div>
+                        </div>
+                        <div class="detail-info-group">
+                            <label class="detail-label">Số lượng còn lại</label>
+                            <div class="detail-value">@Model.Quantity</div>
+                        </div>
+                        <div class="detail-info-group">
+                            <label class="detail-label">Ngày hết hạn</label>
+                            <div class="detail-value" style="color: #333;">@Model.ExpiryDate.ToString("dd/MM/yyyy")</div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin-top: 30px; margin-bottom: 20px; border-top: 1px solid #f0f0f0;">
+
+                <div class="text-right">
+                    @Html.ActionLink("Sửa thông tin", "Edit", new { id = Model.VoucherID }, new { @class = "btn btn-create" })
+                    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn-back", style = "margin-left: 10px;" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,126 @@
+﻿@{
+    ViewBag.Title = "Đổi ảnh đại diện";
+}
+
+<style>
+    :root {
+        --primary-pink: #ff9a9e;
+        --deep-pink: #ff1493;
+        --bg-soft: #fff0f5;
+    }
+
+    .avatar-upload-container {
+        max-width: 500px;
+        margin: 100px auto;
+        background: #fff;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+        text-align: center;
+    }
+
+    .avatar-preview {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 4px solid var(--primary-pink);
+        margin: 0 auto 20px;
+        overflow: hidden;
+        position: relative;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    input[type="file"] {
+        display: none;
+    }
+
+    .custom-file-upload {
+        display: inline-block;
+        padding: 10px 25px;
+        cursor: pointer;
+        background: #fecfef;
+        color: var(--deep-pink);
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s;
+        margin-bottom: 20px;
+    }
+
+        .custom-file-upload:hover {
+            background: var(--primary-pink);
+            color: white;
+        }
+
+    .btn-save-avatar {
+        background-image: linear-gradient(135deg, var(--primary-pink) 0%, var(--deep-pink) 100%);
+        color: white;
+        border: none;
+        padding: 12px 40px;
+        border-radius: 50px;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        transition: transform 0.2s;
+    }
+
+        .btn-save-avatar:hover {
+            transform: scale(1.05);
+        }
+
+    .text-danger {
+        color: red;
+        margin-top: 10px;
+        display: block;
+    }
+</style>
+
+<div class="avatar-upload-container">
+    <h2 style="color: var(--deep-pink); margin-bottom: 30px;">@ViewBag.Title</h2>
+
+    @using (Html.BeginForm("ChangeAvatar", "Manage", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="avatar-preview">
+            <img id="imagePreview" src="~/Content/themes/base/images/userimg.png" alt="Avatar Preview" />
+        </div>
+
+        <label for="avatarFile" class="custom-file-upload">
+            <i class="glyphicon glyphicon-camera"></i> Chọn ảnh mới
+        </label>
+        <input type="file" id="avatarFile" name="avatarFile" accept="image/*" onchange="previewImage(this);" />
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <br />
+        <button type="submit" class="btn-save-avatar">
+            Lưu thay đổi
+        </button>
+
+        <div style="margin-top: 20px;">
+            @Html.ActionLink("Quay lại", "Index", null, new { @style = "color: #888; text-decoration: none;" })
+        </div>
+    }
+</div>
+
+<script>
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                document.getElementById('imagePreview').src = e.target.result;
+            };
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>

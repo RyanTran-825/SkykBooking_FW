@@ -1,0 +1,379 @@
+﻿@model IEnumerable<FlightBookingWeb.Models.Flight>
+@{
+    ViewBag.Title = "Trang chủ";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-text">
+            <h1>Website đặt vé chuyên dụng</h1>
+            <h1>Uy tín hàng đầu HUIT</h1>
+        </div>
+
+        <div class="search-box">
+            <ul class="nav nav-tabs" id="searchTypeTabs" role="tablist">
+                <li class="active"><a href="#oneWayRoundTrip" data-toggle="tab">Một chiều/Khứ hồi</a></li>
+                <li><a href="#multiCity" data-toggle="tab">Nhiều chặng</a></li>
+            </ul>
+
+            <div class="tab-content" id="searchTypeTabContent">
+
+                <div class="tab-pane active" id="oneWayRoundTrip">
+                    @using (Html.BeginForm("Index", "Flights", FormMethod.Get, new { @class = "form-horizontal" }))
+                    {
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>Từ</label>
+                                <div class="input-group">
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-plane"></span>
+                                    </span>
+                                    @Html.TextBox("fromCity", null, new { @class = "form-control autocomplete-airport", placeholder = "TP HCM" })
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label>Đến</label>
+                                <div class="input-group">
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-map-marker"></span>
+                                    </span>
+                                    @Html.TextBox("toCity", null, new { @class = "form-control autocomplete-airport", placeholder = "Nha Trang" })
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label>Ngày khởi hành</label>
+                                <div class="input-group">
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                    <input type="date" name="departureDate" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+                                </div>
+                            </div>
+
+                            <div class="col-md-3" id="returnDateDiv">
+                                <div class="label-wrapper-flex">
+                                    <label>Ngày về</label>
+
+                                    <div class="custom-checkbox-wrapper">
+                                        <input type="checkbox" id="chkRoundTrip">
+                                        <label for="chkRoundTrip">Khứ hồi</label>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                    <input type="date" name="returnDate" class="form-control" value="@DateTime.Now.AddDays(7).ToString("yyyy-MM-dd")" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row search-button-row">
+                            <div class="col-md-12 text-right">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <span class="glyphicon glyphicon-search"></span> Tìm kiếm
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="tab-pane" id="multiCity">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>Từ</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-plane"></span></span>
+                                <input type="text" class="form-control" placeholder="Điểm khởi hành" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Đến</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-map-marker"></span></span>
+                                <input type="text" class="form-control" placeholder="Điểm đến" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Ngày khởi hành</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+                                <input type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" disabled>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top:15px;">
+                        <div class="col-md-4">
+                            <label>Từ</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-plane"></span></span>
+                                <input type="text" class="form-control" placeholder="Điểm khởi hành" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Đến</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-map-marker"></span></span>
+                                <input type="text" class="form-control" placeholder="Điểm đến" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Ngày khởi hành</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+                                <input type="date" class="form-control" value="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" disabled>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row search-button-row">
+                        <div class="col-md-12 text-right">
+                            <button type="submit" class="btn btn-primary btn-lg" disabled>
+                                <span class="glyphicon glyphicon-search"></span> Tìm kiếm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container promo-section">
+    <h3 class="section-title-center">Khuyến mãi siêu hời hành khách ơi</h3>
+
+    <div id="promo-carousel" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-target="#promo-carousel" data-slide-to="0" class="active"></li>
+            <li data-target="#promo-carousel" data-slide-to="1"></li>
+            <li data-target="#promo-carousel" data-slide-to="2"></li>
+        </ol>
+
+        <div class="carousel-inner" role="listbox">
+
+            <div class="item active">
+                <div class="promo-banner" style="background-image: url('../../img/banner1.png');">
+                    <h2>DEAL SỐC</h2>
+                    <p>Giảm giá 30% chặng Hà Nội - TP HCM</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="promo-banner" style="background-image: url('../../img/Banner2.jpg');">
+                    <h2>GIỜ VÀNG</h2>
+                    <p>Săn vé 0đ vào 12h trưa hàng ngày</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="promo-banner" style="background-image: url('../../img/Banner3.jpg');">
+                    <h2>NHANH TAY</h2>
+                    <p>Giảm 60% các chặng sang Hàn Quốc mừng T1</p>
+                </div>
+            </div>
+
+        </div>
+
+        <a class="left carousel-control" href="#promo-carousel" role="button" data-slide="prev">
+            <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="right carousel-control" href="#promo-carousel" role="button" data-slide="next">
+            <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+</div>
+<div class="container" style="margin-bottom: 20px;">
+    <h3 class="section-title-center text-center" style="margin-bottom: 30px; font-weight: bold; color: #333;text-align: left">Điểm đến yêu thích</h3>
+    <div class="row">
+        <div class="col-md-4 col-sm-6">
+            <div class="dest-card" style="position: relative; border-radius: 12px; overflow: hidden; height: 250px; margin-bottom: 20px;">
+                <img src="https://th.bing.com/th/id/R.571ab342a39067954145558069678057?rik=1Wg03r4mck30Aw&riu=http%3a%2f%2fsamtourvietnam.com.vn%2fwp-content%2fuploads%2f2024%2f01%2fDragon-Bridge-1198x800.jpg&ehk=gNf7aHDqeQc1IXlGwucecbhfIgM0z5DqbsgWvJjdHaw%3d&risl=&pid=ImgRaw&r=0" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px; color: white;">
+                    <h4 style="margin: 0; font-weight: bold;">Đà Nẵng</h4>
+                    <small>Thành phố đáng sống</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="dest-card" style="position: relative; border-radius: 12px; overflow: hidden; height: 250px; margin-bottom: 20px;">
+                <img src="https://static.vinwonders.com/production/kinh-nghiem-du-lich-phu-quoc-banner.jpg" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px; color: white;">
+                    <h4 style="margin: 0; font-weight: bold;">Phú Quốc</h4>
+                    <small>Đảo ngọc thiên đường</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="dest-card" style="position: relative; border-radius: 12px; overflow: hidden; height: 250px; margin-bottom: 20px;">
+                <img src="https://i0.wp.com/vietnamonline.org/wp-content/uploads/2022/08/da-lat-vn.jpeg?resize=1024%2C540&ssl=1" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px; color: white;">
+                    <h4 style="margin: 0; font-weight: bold;">Đà Lạt</h4>
+                    <small>Thành phố ngàn hoa</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container product-list-section">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="section-title">Vé máy bay giá tốt – rẻ bèo hơn cái giá của bạn</h3>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    Hiện chưa có chuyến bay nào để hiển thị. Vui lòng đăng nhập Admin và thêm dữ liệu.
+                </div>
+            </div>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <div class="col-md-4" style="margin-bottom: 30px;">
+                    <div class="flight-card">
+
+                        <div class="card-img-wrap">
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://placehold.co/600x400/E2E2E2/000?text=" + item.Airline.AirlineName : item.ImageUrl)"
+                                 alt="@item.Airline.AirlineName" class="product-image">
+
+                            @if (!string.IsNullOrEmpty(item.Promotion))
+                            {
+                                <span class="promo-badge">@item.Promotion</span>
+                            }
+                        </div>
+
+                        <div class="card-body">
+                            <div class="route-title">
+                                @item.DepartureAirport.City
+                                <i class="glyphicon glyphicon-arrow-right" style="font-size: 12px; color: #d91b7f;"></i>
+                                @item.ArrivalAirport.City
+                            </div>
+
+                            <div class="airline-name">
+                                <i class="glyphicon glyphicon-plane"></i> @item.Airline.AirlineName
+                            </div>
+
+                            <div class="flight-time-info">
+                                <div class="time-row">
+                                    <span class="time-label">Cất cánh:</span>
+                                    <span>@item.DepartureTime.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                                </div>
+                                <div class="time-row">
+                                    <span class="time-label">Hạ cánh:</span>
+                                    <span>@item.ArrivalTime.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                                </div>
+                            </div>
+
+                            <div class="card-footer-custom">
+                                <div class="price-box">
+                                    @if (!string.IsNullOrEmpty(item.Promotion))
+                                    {
+                                        var promoMatch = System.Text.RegularExpressions.Regex.Match(item.Promotion, @"\d+");
+                                        int promoPercent = promoMatch.Success ? int.Parse(promoMatch.Value) : 0;
+                                        var discountedPrice = item.Price * (100 - promoPercent) / 100;
+
+                                        <span class="old-price">@item.Price.ToString("N0") VND</span>
+                                        <span class="final-price">@discountedPrice.ToString("N0") VND</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="old-price" style="visibility: hidden;">0</span>
+                                        <span class="final-price">@item.Price.ToString("N0") VND</span>
+                                    }
+                                </div>
+
+                                @using (Html.BeginForm("AddToCart", "Cart", new { flightId = item.FlightID, quantity = 1 }, FormMethod.Post, new { @class = "form-add-to-cart-ajax" }))
+                                {
+                                    <button type="submit" class="btn btn-add-cart">
+                                        <i class="glyphicon glyphicon-shopping-cart"></i> Thêm vào giỏ
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+<div class="newsletter-section" style="background-color: #d91b7f; padding: 60px 0; color: white; margin-top: 50px;">
+    <div class="container text-center">
+        <h2 style="font-weight: bold; margin-bottom: 10px;">Đừng bỏ lỡ khuyến mãi!</h2>
+        <p style="margin-bottom: 30px; font-size: 16px; opacity: 0.9;">Đăng ký để nhận thông tin vé rẻ và voucher độc quyền.</p>
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="input-group">
+                    <input type="email" class="form-control input-lg" placeholder="Nhập email của bạn..." style="border: none; border-radius: 30px 0 0 30px;">
+                    <span class="input-group-btn">
+                        <button class="btn btn-default input-lg" type="button" style="border: none; border-radius: 0 30px 30px 0; color: #d91b7f; font-weight: bold; padding: 10px 30px;">ĐĂNG KÝ</button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="margin-top: 60px; position: relative; z-index: 10; margin-bottom: 60px;">
+    <div class="row display-flex-row">
+        <div class="col-md-4 col-sm-4" style="margin-bottom: 20px;">
+            <div class="feature-box text-center">
+                <i class="glyphicon glyphicon-usd"></i>
+                <h4 style="font-weight: bold; margin-bottom: 10px;">Giá tốt nhất</h4>
+                <p style="color: #666; font-size: 14px; line-height: 1.6;">
+                    Cam kết giá vé cạnh tranh, luôn rẻ hơn khi đặt trực tiếp qua website.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-4" style="margin-bottom: 20px;">
+            <div class="feature-box text-center">
+                <i class="glyphicon glyphicon-flash"></i>
+                <h4 style="font-weight: bold; margin-bottom: 10px;">Đặt vé siêu tốc</h4>
+                <p style="color: #666; font-size: 14px; line-height: 1.6;">
+                    Giữ chỗ ngay lập tức, thanh toán linh hoạt, nhận vé điện tử chỉ trong 1 phút.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-4" style="margin-bottom: 20px;">
+            <div class="feature-box text-center">
+                <i class="glyphicon glyphicon-headphones"></i>
+                <h4 style="font-weight: bold; margin-bottom: 10px;">Hỗ trợ 24/7</h4>
+                <p style="color: #666; font-size: 14px; line-height: 1.6;">
+                    Đội ngũ hỗ trợ chuyên nghiệp, tận tâm, sẵn sàng giải đáp mọi thắc mắc của bạn.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('body').addClass('is-homepage');
+            $('#chkRoundTrip').change(function () {
+
+                var isChecked = this.checked;
+                var $returnDateInput = $('input[name="returnDate"]');
+
+                if (isChecked) {
+                    $returnDateInput.prop('disabled', false);
+                } else {
+                    $returnDateInput.prop('disabled', true);
+                }
+            });
+        });
+    </script>
+}

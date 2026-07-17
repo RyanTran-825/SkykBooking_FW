@@ -1,0 +1,232 @@
+﻿@using PagedList.Mvc;
+@using PagedList;
+@model PagedList.IPagedList<FlightBookingWeb.Models.Flight>
+
+@{
+    ViewBag.Title = "Vé máy bay";
+}
+<link href="~/Areas/Admin/Content/ProMoTag.css" rel="stylesheet" />
+<div class="container product-list-section">
+    <div class="row">
+        <div class="col-md-12">
+            @if (ViewBag.IsSearch == true)
+            {
+                <h3 class="section-title-center">Kết quả tìm kiếm</h3>
+            }
+            else
+            {
+                <h3 class="section-title-center">Khám phá tất cả chuyến bay</h3>
+            }
+            <div class="search-box" style="margin-bottom: 30px;">
+                @using (Html.BeginForm("Index", "Flights", FormMethod.Get, new { @class = "form-horizontal" }))
+                {
+                    @Html.Hidden("sortOrder", (string)ViewBag.CurrentSort)
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label>Từ</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-plane"></span></span>
+                                @Html.TextBox("fromCity", (string)ViewBag.CurrentFromCity, new { @class = "form-control autocomplete-airport", placeholder = "Thành phố đi" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Đến</label>
+                            <div class="input-group">
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-map-marker"></span></span>
+                                @Html.TextBox("toCity", (string)ViewBag.CurrentToCity, new { @class = "form-control autocomplete-airport", placeholder = "Thành phố đến" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Hãng bay</label>
+
+                            <div class="input-group dropdown" id="airline-dropdown-wrapper">
+                                <span class="input-group-addon">
+                                    <span class="glyphicon glyphicon-th-list"></span>
+                                </span>
+
+                                <button type="button" class="form-control custom-select-trigger" data-toggle="dropdown">
+                                    @(ViewBag.Airlines.SelectedValue != null ?
+                    ((SelectList)ViewBag.Airlines).First(x => x.Value == ViewBag.Airlines.SelectedValue.ToString()).Text :
+                    "Tất cả Hãng bay")
+
+                                    <span class="caret"></span>
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-custom custom-select-options">
+                                    @foreach (var item in (SelectList)ViewBag.Airlines)
+                                    {
+                                        <li data-value="@item.Value">
+                                            <a href="#">@item.Text</a>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+
+                            @Html.DropDownList("airlineId", (SelectList)ViewBag.Airlines, new { @class = "hidden-dropdown" })
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>&nbsp;</label>
+                            <div class="search-button-group">
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <span class="glyphicon glyphicon-search"></span> Lọc
+                                </button>
+                                @Html.ActionLink("Xóa lọc", "Index", "Flights", null, new { @class = "btn btn-default-clear" })
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            @if (!Model.Any())
+            {
+                <div class="col-md-12">
+                    <div class="alert alert-warning text-center">
+                        <h4>Không tìm thấy chuyến bay nào</h4>
+                        <p>Rất tiếc, chúng tôi không tìm thấy chuyến bay nào phù hợp với yêu cầu của bạn. Vui lòng thử tìm kiếm với ngày khác.</p>
+                        @Html.ActionLink("Quay lại Trang chủ", "Index", "Home", null, new { @class = "btn btn-primary" })
+                    </div>
+                </div>
+            }
+
+            @if (Model.Any())
+            {
+                <div class="sort-filter-bar">
+                    <strong>Sắp xếp theo:</strong>
+
+                    @Html.ActionLink("Giá (Tăng dần)", "Index",
+                        new
+                            {
+                                fromCity = ViewBag.CurrentFromCity,
+                            toCity = ViewBag.CurrentToCity,
+                            departureDate = ViewBag.CurrentDepartureDate,
+                            airlineId = ViewBag.CurrentAirlineId,
+                            sortOrder = ""
+                        },
+
+                             new { @class = (string.IsNullOrEmpty(ViewBag.CurrentSort as string) ? "sort-link active" : "sort-link") })
+
+                    @Html.ActionLink("Giá (Giảm dần)", "Index",
+                        new
+                            {
+                                fromCity = ViewBag.CurrentFromCity,
+                            toCity = ViewBag.CurrentToCity,
+                            departureDate = ViewBag.CurrentDepartureDate,
+                            airlineId = ViewBag.CurrentAirlineId,
+                            sortOrder = "price_desc"
+                        },
+
+                             new { @class = (ViewBag.CurrentSort as string == "price_desc" ? "sort-link active" : "sort-link") })
+                </div>
+                foreach (var item in Model)
+                {
+                    <div class="col-md-4" style="margin-bottom: 30px;">
+                        <div class="flight-card">
+
+                            <div class="card-img-wrap">
+                                <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://placehold.co/600x400/E2E2E2/000?text=" + item.Airline.AirlineName : item.ImageUrl)"
+                                     alt="@item.Airline.AirlineName" class="product-image">
+
+                                @if (!string.IsNullOrEmpty(item.Promotion))
+                                {
+                                    <span class="promo-badge">@item.Promotion</span>
+                                }
+                            </div>
+
+                            <div class="card-body">
+                                <div class="route-title">
+                                    @item.DepartureAirport.City
+                                    <i class="glyphicon glyphicon-arrow-right" style="font-size: 12px; color: #d91b7f;"></i>
+                                    @item.ArrivalAirport.City
+                                </div>
+
+                                <div class="airline-name">
+                                    <i class="glyphicon glyphicon-plane"></i> @item.Airline.AirlineName
+                                </div>
+
+                                <div class="flight-time-info">
+                                    <div class="time-row">
+                                        <span class="time-label">Cất cánh:</span>
+                                        <span>@item.DepartureTime.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                                    </div>
+                                    <div class="time-row">
+                                        <span class="time-label">Hạ cánh:</span>
+                                        <span>@item.ArrivalTime.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer-custom">
+                                    <div class="price-box">
+                                        @if (!string.IsNullOrEmpty(item.Promotion))
+                                        {
+                                            var promoMatch = System.Text.RegularExpressions.Regex.Match(item.Promotion, @"\d+");
+                                            int promoPercent = promoMatch.Success ? int.Parse(promoMatch.Value) : 0;
+                                            var discountedPrice = item.Price * (100 - promoPercent) / 100;
+
+                                            <span class="old-price">@item.Price.ToString("N0") VND</span>
+                                            <span class="final-price">@discountedPrice.ToString("N0") VND</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="old-price" style="visibility: hidden;">0</span>
+                                            <span class="final-price">@item.Price.ToString("N0") VND</span>
+                                        }
+                                    </div>
+
+                                    @using (Html.BeginForm("AddToCart", "Cart", new { flightId = item.FlightID, quantity = 1 }, FormMethod.Post, new { @class = "form-add-to-cart-ajax" }))
+                                    {
+                                        <button type="submit" class="btn btn-add-cart">
+                                            <i class="glyphicon glyphicon-shopping-cart"></i> Thêm vào giỏ
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 text-center">
+                @Html.PagedListPager(Model, page => Url.Action("Index",
+                new
+                     {
+                    page,
+                    fromCity = ViewBag.CurrentFromCity,
+                    toCity = ViewBag.CurrentToCity,
+                    departureDate = ViewBag.CurrentDepartureDate,
+                    airlineId = ViewBag.CurrentAirlineId,
+                    sortOrder = ViewBag.CurrentSort
+                }))
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            $(document).ready(function () {
+                $('.custom-select-options li').on('click', function (e) {
+                    e.preventDefault();
+
+                    var selectedValue = $(this).data('value');
+                    var selectedText = $(this).text().trim();
+
+                    var $trigger = $(this).closest('.dropdown').find('.custom-select-trigger');
+
+                    $trigger.html(selectedText +
+                        '<span class="caret" style="display: none;"></span>');
+
+                    var $hiddenSelect = $(this).closest('.col-md-3').find('.hidden-dropdown');
+                    $hiddenSelect.val(selectedValue);
+                });
+            });
+        </script>
+    }
+</div>

@@ -1,0 +1,136 @@
+﻿@model FlightBookingWeb.Models.Flight
+
+@{
+    ViewBag.Title = "Thêm chuyến bay";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="admin-form-box">
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label class="form-label">@Html.DisplayNameFor(m => m.FlightNumber)</label>
+                        @Html.EditorFor(m => m.FlightNumber, new { htmlAttributes = new { @class = "form-control", placeholder = "VD: VN123" } })
+                        @Html.ValidationMessageFor(m => m.FlightNumber, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">@Html.DisplayNameFor(m => m.AirlineID)</label>
+                        @Html.DropDownList("AirlineID", null, "-- Chọn Hãng bay --", htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.AirlineID, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">@Html.DisplayNameFor(m => m.DepartureAirportID)</label>
+                        @Html.DropDownList("DepartureAirportID", null, "-- Chọn Sân bay đi --", htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.DepartureAirportID, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">@Html.DisplayNameFor(m => m.ArrivalAirportID)</label>
+                        @Html.DropDownList("ArrivalAirportID", null, "-- Chọn Sân bay đến --", htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.ArrivalAirportID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Ngày cất cánh</label>
+                        <input type="date" id="FlightDate" class="form-control" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Giờ khởi hành</label>
+                                <input type="time" id="FlightTimeDep" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">Giờ hạ cánh</label>
+                                <input type="time" id="FlightTimeArr" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">@Html.DisplayNameFor(m => m.Price)</label>
+                                @Html.EditorFor(m => m.Price, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                                @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label">@Html.DisplayNameFor(m => m.AvailableSeats)</label>
+                                @Html.EditorFor(m => m.AvailableSeats, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                                @Html.ValidationMessageFor(m => m.AvailableSeats, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">@Html.DisplayNameFor(m => m.Promotion)</label>
+                        @Html.EditorFor(m => m.Promotion, new { htmlAttributes = new { @class = "form-control", placeholder = "VD: Giảm 20%..." } })
+                        @Html.ValidationMessageFor(m => m.Promotion, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-group mb-3">
+                        <label class="form-label">@Html.DisplayNameFor(m => m.ImageUrl)</label>
+                        @Html.EditorFor(m => m.ImageUrl, new { htmlAttributes = new { @class = "form-control", placeholder = "Dán link ảnh máy bay vào đây..." } })
+                        @Html.ValidationMessageFor(m => m.ImageUrl, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="hidden">
+                    @Html.EditorFor(model => model.DepartureTime, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.EditorFor(model => model.ArrivalTime, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+
+            <div class="actions-right">
+                @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn-back" })
+                <input type="submit" value="Tạo mới" class="btn btn-create" />
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            // Logic ghép ngày + giờ
+            $('#FlightDate, #FlightTimeDep, #FlightTimeArr').on('change', function () {
+
+                var date = $('#FlightDate').val();
+                var timeDep = $('#FlightTimeDep').val();
+                var timeArr = $('#FlightTimeArr').val();
+
+                if (date && timeDep) {
+                    var depDateTime = date + 'T' + timeDep;
+                    $('#DepartureTime').val(depDateTime);
+                }
+
+                if (date && timeArr) {
+                    var arrDateTime = date + 'T' + timeArr;
+                    $('#ArrivalTime').val(arrDateTime);
+                }
+            });
+        });
+    </script>
+}

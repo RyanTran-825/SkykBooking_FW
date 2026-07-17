@@ -1,0 +1,140 @@
+﻿@model FlightBookingWeb.Models.Booking
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng #" + Model.BookingID;
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .detail-card {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        padding: 30px;
+        margin-bottom: 20px;
+        border-top: 3px solid #d91b7f; 
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #666;
+        margin-bottom: 5px;
+    }
+
+    .detail-value {
+        font-weight: 700;
+        color: #333;
+        font-size: 1.1em;
+    }
+
+    .flight-table th {
+        background-color: #f8f9fa;
+        color: #333;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-10 col-md-offset-1">
+            <h3 class="section-title-center" style="margin-bottom: 20px;">@ViewBag.Title</h3>
+
+            <div class="detail-card">
+                <h4 style="margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; color: #d91b7f; font-weight: bold;">
+                    Thông tin chung
+                </h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <div class="detail-label">Khách hàng</div>
+                            <div class="detail-value">
+                                @(Model.User != null ? Model.User.Email : "")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <div class="detail-label">Ngày đặt</div>
+                            <div class="detail-value">@Model.BookingDate.ToString("dd/MM/yyyy HH:mm")</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <div class="detail-label">Trạng thái</div>
+                            <div class="detail-value">
+                                @if (Model.Status == "Paid")
+                                {<span class="label label-success">Đã thanh toán</span> }
+                                else if (Model.Status == "Cancelled")
+                                { <span class="label label-danger">Đã hủy</span> }
+                                else
+                                { <span class="label label-warning">@Model.Status</span>}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h4 style="margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; color: #d91b7f; font-weight: bold;">
+                    Chi tiết vé đặt
+                </h4>
+                @if (Model.BookingDetails != null && Model.BookingDetails.Any())
+                {
+                    <table class="table table-bordered flight-table">
+                        <thead>
+                            <tr>
+                                <th>Hãng bay</th>
+                                <th>Hành trình</th>
+                                <th>Khởi hành</th>
+                                <th>Số lượng</th>
+                                <th>Đơn giá</th>
+                                <th>Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var detail in Model.BookingDetails)
+                            {
+                                <tr>
+                                    <td>
+                                        @(detail.Flight != null && detail.Flight.Airline != null ? detail.Flight.Airline.AirlineName : "")
+                                    </td>
+                                    <td>
+                                        @if (detail.Flight != null)
+                                        {
+                                            <span>@detail.Flight.DepartureAirport.City</span> <i class="glyphicon glyphicon-arrow-right"></i> <span>@detail.Flight.ArrivalAirport.City</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @(detail.Flight != null && detail.Flight.DepartureTime.HasValue ? detail.Flight.DepartureTime.Value.ToString("dd/MM HH:mm") : "")
+                                    </td>
+                                    <td class="text-center">@detail.Quantity</td>
+                                    <td>@detail.UnitPrice.ToString("N0")</td>
+                                    <td style="font-weight: bold; color: #d91b7f;">
+                                        @((detail.Quantity * detail.UnitPrice).ToString("N0"))
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5" class="text-right" style="font-weight: bold; font-size: 1.2em;">TỔNG CỘNG:</td>
+                                <td style="font-weight: 900; color: #d91b7f; font-size: 1.2em;">
+                                    @Model.TotalPrice.ToString("N0") VND
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                }
+                else
+                {
+                    <p class="text-muted text-center">Không có thông tin chi tiết vé.</p>
+                }
+            </div>
+
+            <div class="text-center" style="margin-bottom: 30px;">
+                @Html.ActionLink("← Quay lại", "Index", null, new { @class = "btn btn-default", @style = "margin-right: 10px;" })
+                @Html.ActionLink("Sửa đơn hàng", "Edit", new { id = Model.BookingID }, new { @class = "btn", @style= "background-color: #d91b7f; color: white" })
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+﻿@{
+    ViewBag.Title = "Hỗ trợ / Liên hệ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/About.css" rel="stylesheet" />
+
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-text">
+            <h1>Liên hệ Hỗ trợ</h1>
+            <p>Chúng tôi luôn sẵn sàng giải đáp thắc mắc của bạn</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="section-title-center">Gửi tin nhắn cho chúng tôi</div>
+
+        <div class="contact-box">
+            @using (Html.BeginForm("About", "Home", FormMethod.Post))
+            {
+                <div class="form-group">
+                    <label for="Name">Họ và tên</label>
+                    <input type="text" class="form-control" id="Name" name="Name" placeholder="Nhập họ tên" required />
+                </div>
+                <div class="form-group">
+                    <label for="Email">Email</label>
+                    <input type="email" class="form-control" id="Email" name="Email" placeholder="Nhập email" required />
+                </div>
+                <div class="form-group">
+                    <label for="Subject">Tiêu đề</label>
+                    <input type="text" class="form-control" id="Subject" name="Subject" placeholder="Nhập tiêu đề" required />
+                </div>
+                <div class="form-group">
+                    <label for="Message">Nội dung</label>
+                    <textarea class="form-control" id="Message" name="Message" placeholder="Nhập nội dung" rows="5" required></textarea>
+                </div>
+                <div class="search-button-row">
+                    <button type="submit" class="btn btn-contact btn-block">Gửi</button>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<div id="toast-notification">
+    <span class="glyphicon glyphicon-ok-sign success-icon"></span>
+    Tin nhắn của bạn đã được gửi thành công!
+</div>
+
+@section Scripts {
+    <script>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <text>
+                document.getElementById('toast-notification').style.display = 'block';
+                setTimeout(function() {
+                    document.getElementById('toast-notification').style.display = 'none';
+                }, 4000);
+            </text>
+        }
+    </script>
+}

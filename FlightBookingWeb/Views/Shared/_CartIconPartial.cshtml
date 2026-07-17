@@ -1,0 +1,21 @@
+﻿
+@if (Request.IsAuthenticated)
+{
+    <li>
+        <a href="@Url.Action("Index", "Cart")" title="Giỏ hàng">
+            <span class="glyphicon glyphicon-shopping-cart"></span>
+            <span class="cart-badge" id="cart-badge-count"
+                  style="@(ViewBag.CartCount > 0 ? "" : "display:none;")">
+                @ViewBag.CartCount
+            </span>
+        </a>
+    </li>
+}
+else
+{
+    <li>
+        <a href="#" id="cart-icon-link-unauthenticated" title="Đăng nhập để xem giỏ hàng">
+            <span class="glyphicon glyphicon-shopping-cart"></span>
+        </a>
+    </li>
+}

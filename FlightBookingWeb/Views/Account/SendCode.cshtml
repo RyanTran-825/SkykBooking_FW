@@ -1,0 +1,43 @@
+﻿@model FlightBookingWeb.Models.SendCodeViewModel
+@{
+    ViewBag.Title = "Gửi Mã Xác Thực"; 
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+<link href="~/Content/LoginFlights.css" rel="stylesheet" />
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<div class="auth-page">
+    <div class="container">
+        <div class="form-box">
+            @using (Html.BeginForm("SendCode", "Account", new { ReturnUrl = Model.ReturnUrl }, FormMethod.Post, new { role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("rememberMe", @Model.RememberMe)
+
+                <h1><i class='bx bx-send' style="color: #d91b7f;"></i> @ViewBag.Title</h1>
+
+                <p style="text-align:center; margin-bottom: 20px;">
+                    Chọn nhà cung cấp xác thực hai yếu tố: 
+                </p>
+
+                
+                <div class="form-group" style="margin-bottom: 25px;">
+                    @Html.DropDownListFor(model => model.SelectedProvider, Model.Providers, new { @class = "form-control" })
+                </div>
+
+                <button type="submit" class="btn">Gửi</button>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            $('#mainNavbar').hide();
+        });
+    </script>
+}

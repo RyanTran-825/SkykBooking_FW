@@ -1,0 +1,133 @@
+﻿/* ==================================
+   About
+===================================== */
+body, input, textarea, select, button {
+    font-family: Arial, sans-serif;
+}
+
+.hero-section {
+    background-image: linear-gradient(to right, rgba(121, 26, 124, 0.7), rgba(192, 32, 138, 0.7)), 
+        url('../img/nav-img.jpg');
+    background-size: cover;
+    background-position: center 30%;
+    color: white;
+    padding-top: 150px;
+    padding-bottom: 60px;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    font-family: Arial, sans-serif !important;
+    font-weight: bold;
+}
+
+.hero-section p {
+    font-size: 20px;
+    opacity: 0.9;
+    font-family: Arial, sans-serif !important;
+    font-weight: normal;
+}
+
+.contact-section {
+    padding: 50px 0;
+    background-color: #f9f9f9;
+}
+
+.contact-section .section-title-center {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #d91b7f;
+    margin-bottom: 40px;
+}
+
+.contact-section .contact-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.contact-section .form-control {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.contact-section .form-control:focus {
+    border-color: #d91b7f;
+    box-shadow: none;
+}
+
+.contact-section textarea.form-control {
+    min-height: 120px;
+}
+
+.contact-section .btn-contact {
+    background-color: #d91b7f;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+    .contact-section .btn-contact:hover {
+        background-color: #b8176a;
+    }
+
+.contact-section label {
+    font-weight: bold;
+    color: #333;
+}
+
+#toast-notification {
+    display: none;
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background-color: #ffffff;
+    color: #333;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border: 1px solid #f0f0f0;
+    z-index: 9999;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+#toast-notification .success-icon {
+    color: #4CAF50;
+    margin-right: 10px;
+}
+
+#toast-notification .error-icon {
+    color: #D91B7F;
+    margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 36px;
+    }
+
+    .hero-section p {
+        font-size: 16px;
+    }
+
+    .contact-section {
+        padding: 30px 15px;
+    }
+}
+
+.contact-section,
+.contact-section * {
+    font-family: Arial, sans-serif !important;
+}

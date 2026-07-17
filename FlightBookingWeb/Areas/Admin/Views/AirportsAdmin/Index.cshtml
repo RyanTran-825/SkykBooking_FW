@@ -1,0 +1,49 @@
+﻿@model IEnumerable<FlightBookingWeb.Models.Airport>
+
+@{
+    ViewBag.Title = "Danh sách sân bay";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="create-btn-wrapper">
+        @Html.ActionLink("+ Thêm sân bay", "Create", null, new { @class = "btn-create-new" })
+    </div>
+
+    <div class="admin-table-wrapper">
+        <table class="table admin-table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.AirportName)</th>
+                    <th>@Html.DisplayNameFor(model => model.City)</th>
+                    <th>@Html.DisplayNameFor(model => model.IataCode)</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@Html.DisplayFor(modelItem => item.AirportName)</strong>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.City)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.IataCode)
+                        </td>
+                        <td class="action-links">
+                            @Html.ActionLink("Sửa", "Edit", new { id = item.AirportID })
+                            @Html.ActionLink("Chi tiết", "Details", new { id = item.AirportID })
+                            @Html.ActionLink("Xóa", "Delete", new { id = item.AirportID }, new { @class = "delete-link" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

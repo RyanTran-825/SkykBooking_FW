@@ -1,0 +1,134 @@
+﻿@model FlightBookingWeb.Models.Booking
+
+@{
+    ViewBag.Title = "Thanh toán thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .success-wrapper {
+        max-width: 900px;
+        margin: auto;
+        margin-top: 50px;
+        margin-bottom: 80px;
+    }
+
+    .success-card {
+        background: #fff;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        text-align: center;
+        border-top: 5px solid #28a745; 
+        margin-top: 80px;
+    }
+
+    .success-icon {
+        font-size: 80px;
+        color: #28a745;
+        margin-bottom: 20px;
+    }
+
+    .success-title {
+        color: #28a745;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .order-info {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    .table-custom {
+        margin-top: 20px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #eee;
+    }
+
+        .table-custom thead tr {
+            background: #fce4ec; 
+            color: #d91b7f;
+            font-weight: bold;
+        }
+
+        .table-custom th, .table-custom td {
+            vertical-align: middle !important;
+            padding: 15px !important;
+        }
+
+    .total-box {
+        margin-top: 25px;
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #d91b7f;
+        text-align: right;
+        padding-top: 15px;
+        border-top: 2px dashed #eee;
+    }
+
+    .btn-home {
+        margin-top: 35px;
+        padding: 12px 40px;
+        font-size: 1.1em;
+        border-radius: 30px;
+        background: #d91b7f;
+        color: #fff;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 600;
+        transition: 0.3s ease;
+        box-shadow: 0 4px 10px rgba(217, 27, 127, 0.3);
+    }
+
+        .btn-home:hover {
+            background: #b8176a;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="success-wrapper">
+    <div class="success-card">
+        <h2 class="success-title">Thanh toán thành công!</h2>
+        <p>Mã đặt vé: <strong>@Model.BookingID</strong></p>
+        <p>Mã khách hàng: <strong>@Model.UserID</strong></p>
+
+        <table class="table table-bordered table-custom">
+            <thead>
+                <tr>
+                    <th>Chuyến bay</th>
+                    <th class="text-center">Số lượng</th>
+                    <th class="text-right">Đơn giá</th>
+                    <th class="text-right">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.BookingDetails)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.Flight.DepartureAirport.City → @item.Flight.ArrivalAirport.City</strong><br />
+                            <small>Đi: @item.Flight.DepartureTime.Value.ToString("g")</small>
+                        </td>
+                        <td class="text-center">@item.Quantity</td>
+                        <td class="text-right">@item.UnitPrice.ToString("N0") VND</td>
+                        <td class="text-right">@((item.UnitPrice * item.Quantity).ToString("N0")) VND</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="total-box">
+            Tổng tiền: @Model.TotalPrice.ToString("N0") VND
+        </div>
+
+        <a href="@Url.Action("Index", "Home")" class="btn-home">Quay về trang chủ</a>
+    </div>
+</div>

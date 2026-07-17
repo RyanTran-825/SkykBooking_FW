@@ -1,0 +1,50 @@
+﻿@model FlightBookingWeb.Models.VerifyCodeViewModel
+@{
+    ViewBag.Title = "Xác thực"; 
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+<link href="~/Content/LoginFlights.css" rel="stylesheet" />
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<div class="auth-page">
+    <div class="container">
+        <div class="form-box">
+            @using (Html.BeginForm("VerifyCode", "Account", new { ReturnUrl = Model.ReturnUrl }, FormMethod.Post, new { role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("provider", @Model.Provider)
+                @Html.Hidden("rememberMe", @Model.RememberMe)
+
+                <h1><i class='bx bx-shield-quarter' style="color: #d91b7f;"></i> @ViewBag.Title</h1>
+
+                <p style="text-align:center; margin-bottom: 20px;">
+                    Nhập mã xác thực của bạn.
+                </p>
+
+                @Html.ValidationSummary("", new { @class = "text-danger", style = "text-align: center; font-size: 1.1em; list-style: none;" })
+
+                <div class="input-box">
+                    @Html.TextBoxFor(m => m.Code, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Code).ToString(), required = "required" })
+                    <i class='bx bx-barcode-reader'></i>
+                </div>
+
+                <div class="input-box" style="text-align: left;">
+                    @Html.CheckBoxFor(m => m.RememberBrowser)
+                    @Html.LabelFor(m => m.RememberBrowser)
+                </div>
+
+                <button type="submit" class="btn">Gửi</button>}
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            $('#mainNavbar').hide();
+        });
+    </script>
+}

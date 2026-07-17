@@ -1,0 +1,107 @@
+﻿@model IEnumerable<FlightBookingWeb.Models.Voucher>
+
+@{
+    ViewBag.Title = "Quản lý Voucher";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="create-btn-wrapper">
+        @Html.ActionLink("+ Tạo Voucher mới", "Create", null, new { @class = "btn-create-new" })
+    </div>
+
+    <div class="admin-table-wrapper">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th>Mã & Mô tả</th>
+                    <th>Giá trị giảm</th>
+                    <th>Điều kiện</th>
+                    <th>Số lượng</th>
+                    <th>Hạn dùng</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="text-align: left;">
+                            <strong style="color: #d91b7f; font-size: 1.1em;">@item.Code</strong>
+                            <div style="font-size: 0.85em; color: #777;">@item.Description</div>
+                        </td>
+
+                        <td>
+                            @if (item.IsPercentage)
+                            {
+                                <span class="label label-info" style="font-size: 12px;">- @item.DiscountValue%</span>
+                                if (item.MaxDiscountAmount > 0)
+                                {
+                                    <div style="font-size: 11px; margin-top: 5px; color: #999;">(Tối đa: @item.MaxDiscountAmount.ToString("N0"))</div>
+                                }
+                            }
+                            else
+                            {
+                                <span class="label label-success" style="font-size: 12px;">- @item.DiscountValue.ToString("N0") đ</span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (item.MinOrderAmount > 0)
+                            {
+                                <span style="font-size: 0.9em;">Đơn từ: <strong>@item.MinOrderAmount.ToString("N0")</strong></span>
+                            }
+                            else
+                            {
+                                <span style="color: #ccc;">---</span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (item.Quantity > 10)
+                            {
+                                <span style="font-weight: bold; color: #333;">@item.Quantity</span>
+                            }
+                            else
+                            {
+                                <span style="color: #d9534f; font-weight: bold;">Chỉ còn @item.Quantity</span>
+                            }
+                        </td>
+
+                        <td>
+                            @item.ExpiryDate.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>
+                            @if (!item.IsActive)
+                            {
+                                <span class="label label-default">Đã tắt</span>
+                            }
+                            else if (item.ExpiryDate < DateTime.Now)
+                            {
+                                <span class="label label-danger">Hết hạn</span>
+                            }
+                            else if (item.Quantity <= 0)
+                            {
+                                <span class="label label-warning">Hết lượt</span>
+                            }
+                            else
+                            {
+                                <span class="label label-success">Hoạt động</span>
+                            }
+                        </td>
+
+                        <td class="action-links">
+                            @Html.ActionLink("Sửa", "Edit", new { id = item.VoucherID })
+                            @Html.ActionLink("Chi tiết", "Details", new { id = item.VoucherID })
+                            @Html.ActionLink("Xóa", "Delete", new { id = item.VoucherID }, new { @class = "delete-link" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,248 @@
+﻿@model FlightBookingWeb.Models.CheckoutViewModel
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .checkout-wrapper {
+        max-width: 900px;
+        margin: auto;
+        margin-top: 25px;
+        margin-bottom: 40px;
+        padding-top: 100px !important;
+    }
+
+    .checkout-card {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    .checkout-title {
+        color: #d91b7f;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 28px;
+    }
+
+    .table-custom {
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #eee;
+    }
+
+        .table-custom thead tr {
+            background: #fde6f0;
+            color: #b8176a;
+            font-weight: bold;
+        }
+
+    .total-box {
+        margin-top: 10px;
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #d91b7f;
+        text-align: right;
+    }
+
+    .payment-section {
+        margin-top: 30px;
+        padding: 25px;
+        border-radius: 14px;
+        background: #faf6f8;
+        border: 1px solid #f2dfea;
+    }
+
+    .payment-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #d91b7f;
+    }
+
+    .payment-method label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 15px;
+        background: #fff;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-bottom: 12px;
+    }
+
+        .payment-method label:hover {
+            background: #fce4ec;
+            border-color: #d91b7f;
+        }
+
+    .payment-method input[type=radio] {
+        transform: scale(1.2);
+        accent-color: #d91b7f;
+    }
+
+    .checkout-buttons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .btn-back {
+        padding: 12px 22px;
+        border-radius: 10px;
+        border: 1px solid #aaa;
+        background: #fff;
+        color: #555;
+        font-weight: bold;
+        transition: 0.2s ease;
+    }
+
+        .btn-back:hover {
+            background: #f0f0f0;
+        }
+
+    .btn-pay {
+        padding: 14px 32px;
+        border-radius: 10px;
+        background: #d91b7f;
+        color: #fff;
+        border: none;
+        font-size: 1.2em;
+        font-weight: bold;
+        transition: 0.2s ease;
+    }
+
+        .btn-pay:hover {
+            background: #b8176a;
+        }
+
+    .voucher-box {
+        margin-top: 20px;
+        text-align: right;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .voucher-input {
+        width: 200px !important;
+        border-radius: 8px !important;
+        display: inline-block;
+    }
+</style>
+
+<div class="checkout-wrapper">
+    <div class="checkout-card">
+
+        <h2 class="checkout-title">Thanh toán vé đã chọn</h2>
+
+        <table class="table table-bordered table-custom">
+            <thead>
+                <tr>
+                    <th>Chuyến bay</th>
+                    <th class="text-center">Số lượng</th>
+                    <th class="text-right">Đơn giá</th>
+                    <th class="text-right">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.SelectedTickets)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.Flight.DepartureAirport.City → @item.Flight.ArrivalAirport.City</strong>
+                            <br />
+                            <small>Đi: @item.Flight.DepartureTime.Value.ToString("g")</small>
+                            <br />
+                            <small>Đến: @item.Flight.ArrivalTime.Value.ToString("g")</small>
+                        </td>
+                        <td class="text-center">@item.Quantity</td>
+                        <td class="text-right">@item.UnitPrice.ToString("N0") VND</td>
+                        <td class="text-right">@((item.UnitPrice * item.Quantity).ToString("N0")) VND</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="voucher-box">
+            @Html.DropDownList("voucherSelect", (SelectList)ViewBag.VoucherList, "-- Chọn Voucher --", new { @class = "form-control voucher-input", id = "voucherSelect" })
+            <button class="btn btn-default" type="button" id="btnApply" style="border-radius: 8px;">Áp dụng</button>
+        </div>
+        <p id="voucherMsg" class="text-right text-danger" style="margin-top: 5px;"></p>
+
+        <div class="total-box" style="font-size: 1.1em; color: #28a745;">
+            Giảm giá: <span id="discountDisplay">0 VND</span>
+        </div>
+        <div class="total-box">
+            Tổng tiền: <span id="totalDisplay">@Model.SubTotal.ToString("N0") VND</span>
+        </div>
+
+        <div class="payment-section">
+            <div class="payment-title">Chọn hình thức thanh toán</div>
+            <div class="payment-method">
+                <label><input type="radio" name="paymentMethod" value="vnpay" checked /> Thanh toán bằng VNPay</label>
+                <label><input type="radio" name="paymentMethod" value="momo" /> Thanh toán bằng MoMo</label>
+                <label><input type="radio" name="paymentMethod" value="card" /> Thẻ ngân hàng</label>
+                <label><input type="radio" name="paymentMethod" value="cash" /> Thanh toán khi nhận vé</label>
+            </div>
+        </div>
+
+        <div class="checkout-buttons">
+            <a href="@Url.Action("Index", "Cart")" class="btn-back">Quay lại giỏ hàng</a>
+
+            @using (Html.BeginForm("Confirm", "Checkout", FormMethod.Post))
+            {
+                @Html.Hidden("selectedIds", Model.SelectedIds)
+                @Html.Hidden("voucherCode", "", new { id = "hiddenVoucherCode" })
+                <input type="hidden" name="paymentMethod" id="paymentMethodInput" value="vnpay" />
+
+                <button type="submit" class="btn-pay">Xác nhận thanh toán</button>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+        const paymentInput = document.getElementById('paymentMethodInput');
+        paymentRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                paymentInput.value = this.value;
+            });
+        });
+
+        $(document).ready(function () {
+            $('#btnApply').click(function () {
+                var code = $('#voucherSelect').val();
+                var subTotal = @Model.SubTotal; 
+
+                if(!code) {
+                    $('#voucherMsg').text("Vui lòng chọn mã.").removeClass('text-success').addClass('text-danger');
+                    return;
+                }
+
+                $.post('@Url.Action("ApplyVoucher", "Checkout")', { code: code, subTotal: subTotal }, function (res) {
+                    if (res.success) {
+                        $('#voucherMsg').text(res.message).removeClass('text-danger').addClass('text-success');
+                        $('#discountDisplay').text("- " + res.discount + " VND");
+                        $('#totalDisplay').text(res.newTotal + " VND");
+                        $('#hiddenVoucherCode').val(code);
+                    } else {
+                        $('#voucherMsg').text(res.message).removeClass('text-success').addClass('text-danger');
+                        $('#discountDisplay').text("0 VND");
+                        $('#totalDisplay').text('@Model.SubTotal.ToString("N0") VND');
+                        $('#hiddenVoucherCode').val("");
+                    }
+                });
+            });
+        });
+    </script>
+}

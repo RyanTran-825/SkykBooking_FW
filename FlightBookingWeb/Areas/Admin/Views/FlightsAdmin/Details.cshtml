@@ -1,0 +1,100 @@
+﻿@model FlightBookingWeb.Models.Flight
+
+@{
+    ViewBag.Title = "Chi tiết chuyến bay";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <h4 class="section-title-center" style="margin-top: -20px; color: #888;">@Model.FlightNumber</h4>
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="admin-form-box">
+
+                <div class="row display-flex-center" style="margin-bottom: 30px;">
+                    <div class="col-md-12 text-center">
+                        @if (!string.IsNullOrEmpty(Model.Airline.LogoUrl))
+                        {
+                            <img src="@Model.Airline.LogoUrl" alt="@Model.Airline.AirlineName" style="height: 60px; width: auto; object-fit: contain; margin-bottom: 10px;" />
+                        }
+                        <h4 style="font-weight: 700; color: #333;">@Model.Airline.AirlineName</h4>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px dashed #eee; margin-bottom: 30px;">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Hành trình</label>
+                            <div class="detail-value" style="font-size: 1.2em;">
+                                @Model.DepartureAirport.City <span class="glyphicon glyphicon-arrow-right" style="font-size: 0.8em; color: #999;"></span> @Model.ArrivalAirport.City
+                            </div>
+                            <div style="color: #777; font-size: 0.9em; margin-top: 5px;">
+                                @Model.DepartureAirport.AirportName <br>
+                                <span class="glyphicon glyphicon-arrow-down" style="font-size: 0.8em; color: #999;"></span> <br>
+                                @Model.ArrivalAirport.AirportName
+                            </div>
+                        </div>
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">@Html.DisplayNameFor(m => m.ImageUrl)</label>
+                            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                            {
+                                <img src="@Model.ImageUrl" alt="Flight Image" style="width: 100%; max-width: 200px; border-radius: 8px; border: 1px solid #eee; padding: 4px;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">Không có ảnh</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Thời gian</label>
+                            <div class="detail-value" style="font-size: 1.1em;">
+                                <div style="margin-bottom: 8px;">
+                                    <span class="label label-success" style="margin-right: 5px;">Đi</span>
+                                    @(Model.DepartureTime.HasValue ? Model.DepartureTime.Value.ToString("dd/MM/yyyy HH:mm") : "---")
+                                </div>
+                                <div>
+                                    <span class="label label-default" style="margin-right: 5px;">Đến</span>
+                                    @(Model.ArrivalTime.HasValue ? Model.ArrivalTime.Value.ToString("dd/MM/yyyy HH:mm") : "---")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">Thông tin vé</label>
+                            <div style="margin-bottom: 5px;">
+                                Giá vé: <strong style="color: #d91b7f; font-size: 1.2em;">@Model.Price.ToString("N0") VND</strong>
+                            </div>
+                            <div>
+                                Ghế trống: <strong>@Model.AvailableSeats</strong>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.Promotion))
+                            {
+                                <div style="margin-top: 5px;">
+                                    Khuyến mãi: <span class="label label-danger">@Model.Promotion</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin-top: 30px; margin-bottom: 20px; border-top: 1px solid #f0f0f0;">
+
+                <div class="text-right actions-right">
+
+                    @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn-back"})
+                    @Html.ActionLink("Sửa thông tin", "Edit", new { id = Model.FlightID }, new { @class = "btn btn-create" })
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

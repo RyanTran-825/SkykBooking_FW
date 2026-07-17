@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập Thất bại"; 
+}
+
+<link href="~/Content/LoginFlights.css" rel="stylesheet" />
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<div class="auth-page">
+    <div class="container">
+        <div class="form-box">
+            <h1 style="font-size: 26px;">
+                <i class='bx bx-x-circle' style="color: #d91b7f;"></i> @ViewBag.Title
+            </h1>
+
+            <h3 class="text-danger" style="text-align: center; font-size: 1.1em; margin-top: 20px;">
+                Đăng nhập bằng dịch vụ ngoài không thành công.
+            </h3>
+
+            <p style="text-align: center; margin-top: 25px;">
+                Vui lòng quay lại trang đăng nhập và thử lại.
+            </p>
+
+            <div class="search-button-row">
+                <a href="@Url.Action("Login", "Account")" class="btn btn-primary" style="width: 100%;">Quay lại Đăng nhập</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            $('#mainNavbar').hide();
+        });
+    </script>
+}

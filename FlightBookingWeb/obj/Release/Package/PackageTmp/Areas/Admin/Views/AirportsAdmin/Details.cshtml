@@ -1,0 +1,57 @@
+﻿@model FlightBookingWeb.Models.Airport
+
+@{
+    ViewBag.Title = "Chi tiết sân bay";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="admin-form-box">
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">@Html.DisplayNameFor(model => model.AirportName)</label>
+                            <div class="detail-value">@Model.AirportName</div>
+                        </div>
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">@Html.DisplayNameFor(model => model.City)</label>
+                            <div class="detail-value">@Model.City</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">@Html.DisplayNameFor(model => model.IataCode)</label>
+                            <div class="detail-value" style="font-size: 1.8em; color: #333;">@Model.IataCode</div>
+                        </div>
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">ID Sân bay</label>
+                            <div class="detail-value">#@Model.AirportID</div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin-top: 30px; margin-bottom: 20px; border-top: 1px solid #f0f0f0;">
+
+                <div class="text-right actions-right">
+
+                    @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn-back"})
+                    @Html.ActionLink("Sửa thông tin", "Edit", new { id = Model.AirportID }, new { @class = "btn btn-create"})
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

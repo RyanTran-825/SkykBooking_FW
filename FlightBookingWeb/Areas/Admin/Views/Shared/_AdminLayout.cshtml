@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+
+    @Styles.Render("~/Content/css")
+    <link href="~/Areas/Admin/Content/AdminForms.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" href="@Url.Content("~/IMG/D.png")" type="image/png" />
+    <link rel="shortcut icon" href="@Url.Content("~/IMG/D.png")" type="image/png" />
+
+</head>
+<body class="admin-body">
+    <nav class="sidebar-wrapper">
+        <div class="sidebar-header">
+            <div class="brand">
+                <a href="@Url.Action("Index", "Home", new { area = "" })">Air<span>Dino</span></a>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <hr>
+            <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")">
+                <a href="@Url.Action("Index", "Home", new { area = "" })">
+                    <i class="fa fa-home"></i> Trang chủ
+                </a>
+            </li>
+            <hr>
+            <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "FlightsAdmin" ? "active" : "")">
+                <a href="@Url.Action("Index", "FlightsAdmin", new { area = "Admin" })">
+                    <i class="fa fa-plane"></i> Quản lý Chuyến bay
+                </a>
+            </li>
+            <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "AirlinesAdmin" ? "active" : "")">
+                <a href="@Url.Action("Index", "AirlinesAdmin", new { area = "Admin" })">
+                    <i class="fa fa-building"></i> Quản lý Hãng bay
+                </a>
+            </li>
+            <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "AirportsAdmin" ? "active" : "")">
+                <a href="@Url.Action("Index", "AirportsAdmin", new { area = "Admin" })">
+                    <i class="fa-solid fa-map-location-dot"></i> Quản lý Sân bay
+                </a>
+            </li>
+            <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "BookingsAdmin" ? "active" : "")">
+                <a href="@Url.Action("Index", "BookingsAdmin", new { area = "Admin" })">
+                    <i class="fa fa-ticket-alt"></i> Quản lý Đơn hàng
+                </a>
+            </li>
+            <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "UsersAdmin" ? "active" : "")">
+                <a href="@Url.Action("Index", "UsersAdmin", new { area = "Admin" })">
+                    <i class="fa fa-user"></i> Quản lý User
+                </a>
+            </li>
+            <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "Voucher" ? "active" : "")">
+                <a href="@Url.Action("Index", "VouchersAdmin", new { area = "Admin" })">
+                    <i class="fa fa-tag"></i> Quản lý Voucher
+                </a>
+            </li>
+            
+        </ul>
+    </nav>
+
+    <div class="main-content-wrapper">
+        <header class="main-header">
+            <div class="header-right">
+                <ul class="nav navbar-nav navbar-right right-menu">
+                    @Html.Partial("_LoginPartial")
+                </ul>
+            </div>
+        </header>
+
+        <main class="main-content main-content-bg">
+            <div class="container-fluid">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    @if (Request.IsAuthenticated)
+    {
+        using (Html.BeginForm("LogOff", "Account", new { area = "" }, FormMethod.Post, new { id = "logoutForm" }))
+        {
+            @Html.AntiForgeryToken()
+        }
+    }
+</body>
+</html>

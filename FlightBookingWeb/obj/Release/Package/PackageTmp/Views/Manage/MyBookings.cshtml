@@ -1,0 +1,244 @@
+﻿@model IEnumerable<FlightBookingWeb.Models.Booking>
+@{
+    ViewBag.Title = "Lịch sử đặt vé";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .history-container {
+        max-width: 900px;
+        margin: 60px auto;
+    }
+
+    .page-title {
+        color: #d91b7f;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+    }
+
+    .booking-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+        overflow: hidden;
+        border: 1px solid #eee;
+        transition: transform 0.2s;
+    }
+
+        .booking-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(217, 27, 127, 0.1);
+            border-color: #fecfef;
+        }
+
+    .booking-header {
+        background: linear-gradient(to right, #fff0f5, #fff);
+        padding: 15px 25px;
+        border-bottom: 1px solid #fce4ec;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .booking-id {
+        font-weight: 700;
+        color: #555;
+    }
+
+    .booking-date {
+        color: #888;
+        font-size: 0.9em;
+        margin-left: 10px;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .status-paid {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .status-pending {
+        background: #fff8e1;
+        color: #ff8f00;
+    }
+
+    .status-cancelled {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .booking-body {
+        padding: 20px 25px;
+    }
+
+    .flight-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px dashed #eee;
+    }
+
+        .flight-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+    .airline-logo {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+        object-fit: contain;
+        margin-right: 15px;
+        border: 1px solid #f0f0f0;
+        padding: 2px;
+    }
+
+    .route-info {
+        flex-grow: 1;
+    }
+
+    .route-city {
+        font-weight: 700;
+        font-size: 1.1em;
+        color: #333;
+    }
+
+    .route-time {
+        font-size: 0.9em;
+        color: #666;
+        margin-top: 3px;
+    }
+
+    .flight-code {
+        font-size: 0.85em;
+        color: #d91b7f;
+        font-weight: 600;
+        background: #fff0f5;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 5px;
+    }
+
+    .booking-footer {
+        padding: 15px 25px;
+        background-color: #fdfdfd;
+        border-top: 1px solid #eee;
+        text-align: right;
+    }
+
+    .total-label {
+        font-size: 0.9em;
+        color: #666;
+        margin-right: 10px;
+    }
+
+    .total-price {
+        font-size: 1.3em;
+        font-weight: 800;
+        color: #d91b7f;
+    }
+
+    
+</style>
+
+<div class="container history-container">
+    <h2 class="page-title">Lịch sử chuyến bay</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center" style="padding: 50px; background: #fff; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <img src="https://cdn-icons-png.flaticon.com/512/4076/4076432.png" style="width: 100px; opacity: 0.5; margin-bottom: 20px;">
+            <h4 style="color: #666;">Bạn chưa có chuyến bay nào.</h4>
+            <p style="color: #999; margin-bottom: 30px;">Hãy đặt vé ngay để bắt đầu hành trình!</p>
+            <a href="@Url.Action("Contact", "Home")" class="btn btn-primary" style="background: #d91b7f; border: none; padding: 10px 30px; border-radius: 30px; font-weight: bold;">
+                Đặt vé ngay
+            </a>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            string statusClass = "status-pending";
+            string statusText = item.Status;
+
+            if (item.Status == "Paid" || item.Status == "Success")
+            {
+                statusClass = "status-paid";
+                statusText = "Đã thanh toán";
+            }
+            else if (item.Status == "Cancelled")
+            {
+                statusClass = "status-cancelled";
+                statusText = "Đã hủy";
+            }
+            else
+            {
+                statusClass = "status-pending";
+                statusText = "Chờ xử lý";
+            }
+
+            <div class="booking-card">
+                <div class="booking-header">
+                    <div>
+                        <span class="booking-id">#@item.BookingID</span>
+                        <span class="booking-date">
+                            <i class="glyphicon glyphicon-calendar"></i> @item.BookingDate.ToString("dd/MM/yyyy HH:mm")
+                        </span>
+                    </div>
+                    <span class="status-badge @statusClass">@statusText</span>
+                </div>
+
+                <div class="booking-body">
+                    @foreach (var detail in item.BookingDetails)
+                    {
+                        if (detail.Flight != null)
+                        {
+                            <div class="flight-item">
+                                <img src="@(string.IsNullOrEmpty(detail.Flight.Airline?.LogoUrl) ? "https://placehold.co/50x50/eee/999?text=FLY" : detail.Flight.Airline.LogoUrl)"
+                                     class="airline-logo" alt="Logo">
+
+                                <div class="route-info">
+                                    <div class="route-city">
+                                        @detail.Flight.DepartureAirport.City
+                                        <i class="glyphicon glyphicon-arrow-right" style="font-size: 0.8em; color: #ccc; margin: 0 5px;"></i>
+                                        @detail.Flight.ArrivalAirport.City
+                                        <span class="flight-code">@detail.Flight.FlightNumber</span>
+                                    </div>
+                                    <div class="route-time">
+                                        Khởi hành: <strong>@detail.Flight.DepartureTime.Value.ToString("HH:mm - dd/MM/yyyy")</strong>
+                                    </div>
+                                </div>
+
+                                <div class="ticket-qty text-right">
+                                    <div style="font-weight: bold; color: #333;">x @detail.Quantity vé</div>
+                                    <small style="color: #999;">@detail.Flight.Airline.AirlineName</small>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <div class="booking-footer">
+                    <span class="total-label">Tổng thanh toán:</span>
+                    <span class="total-price">@item.TotalPrice.ToString("N0") VND</span>
+                </div>
+            </div>
+        }
+    }
+</div>

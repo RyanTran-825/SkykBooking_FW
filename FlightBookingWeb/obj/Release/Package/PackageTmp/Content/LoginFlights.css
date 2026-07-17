@@ -1,0 +1,179 @@
+﻿/* ==================================
+   FOOTER LOGIN/REGISTER
+===================================== */
+
+body:has(.auth-page) footer {
+    display: none !important;
+}
+
+.auth-page * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.auth-page {
+    background: linear-gradient(rgba(217, 27, 127, 0.5), rgba(255, 60, 131, 0.5)), url('../img/bg_log_res.jpg') no-repeat center center / cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.auth-page .container {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    padding: 40px 30px;
+}
+
+.auth-page .form-box {
+     width: 100%;
+}
+
+.auth-page .form-box h1 {
+     text-align: center;
+     font-size: 30px;
+     margin-bottom: 25px;
+     color: #d91b7f;
+     font-weight: 600;
+}
+
+.auth-page .input-box {
+     position: relative;
+     margin-bottom: 20px;
+}
+
+.auth-page .input-box input {
+     width: 100%;
+     padding: 12px 40px 12px 15px;
+     border: 1px solid #ccc;
+     border-radius: 8px;
+     outline: none;
+     font-size: 14px;
+     transition: border-color 0.3s;
+}
+
+.auth-page .input-box input:focus {
+     border-color: #d91b7f;
+}
+
+.auth-page .input-box i {
+     position: absolute;
+     right: 12px;
+     top: 50%;
+     transform: translateY(-50%);
+     color: #888;
+     font-size: 18px;
+}
+
+.auth-page .forgot-link {
+     text-align: right;
+     margin-bottom: 20px;
+}
+
+.auth-page .forgot-link a {
+     color: #d91b7f;
+     text-decoration: none;
+     font-size: 13px;
+}
+
+.auth-page .forgot-link a:hover {
+     text-decoration: underline;
+}
+
+.auth-page .btn {
+     width: 100%;
+     padding: 12px;
+     background-color: #d91b7f;
+     color: #fff;
+     border: none;
+     border-radius: 8px;
+     font-size: 16px;
+     font-weight: 500;
+     cursor: pointer;
+     transition: background 0.3s;
+}
+
+.auth-page .btn:hover {
+     background-color: #b8176a;
+}
+
+.auth-page .form-box p {
+     text-align: center;
+     font-size: 14px;
+     margin-top: 20px;
+     color: #555;
+}
+
+.auth-page .form-box p a {
+     color: #d91b7f;
+     font-weight: 500;
+     text-decoration: none;
+}
+
+.auth-page .form-box p a:hover {
+     text-decoration: underline;
+}
+.auth-page .social-icons {
+     display: flex;
+     justify-content: center;
+     margin-top: 15px;
+}
+
+.auth-page .social-icons a {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     margin: 0 8px;
+     height: 36px;
+     width: 36px;
+     border-radius: 50%;
+     background: #f0f0f0;
+     color: #d91b7f;
+     text-decoration: none;
+     transition: all 0.3s ease;       
+}
+
+.auth-page .social-icons a:hover {
+     background: #d91b7f;
+     color: #fff;           
+}           
+
+@media (max-width: 480px) {
+    .auth-page .container {
+        padding: 30px 20px;
+    }
+
+    .auth-page .form-box h1 {
+        font-size: 26px;
+    }
+
+    .auth-page .btn {
+        font-size: 15px;
+    }
+}
+
+/* ==================================
+   ICON CONFIRMATION PAGE
+===================================== */
+
+.auth-page .form-box h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.auth-page .form-box h1 i {
+     font-size: 30px;
+     color: #d91b7f;
+}
+

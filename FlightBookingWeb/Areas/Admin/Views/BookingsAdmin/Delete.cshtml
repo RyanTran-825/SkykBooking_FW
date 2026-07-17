@@ -1,0 +1,76 @@
+﻿@model FlightBookingWeb.Models.Booking
+
+@{
+    ViewBag.Title = "Xóa Đơn Đặt Vé";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="admin-form-box" style="border-top: 5px solid #dc3545; padding-bottom: 25px;">
+
+                <div class="alert alert-danger text-center" style="margin-bottom: 30px;">
+                    <strong>CẢNH BÁO!</strong> Bạn có chắc chắn muốn xóa đơn hàng <strong>#@Model.BookingID</strong> không?
+                    <br />
+                    <small>(Hành động này sẽ hoàn trả số ghế cho chuyến bay nếu đơn chưa bị hủy)</small>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Mã đơn hàng</label>
+                            <div class="detail-value" style="font-weight: bold; color: #333;">#@Model.BookingID</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Khách hàng</label>
+                            <div class="detail-value">
+                                @(Model.User != null ?Model.User.Email : Model.UserID)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" style="margin-top: 15px;">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Tổng tiền</label>
+                            <div class="detail-value" style="font-size: 1.4em; color: #d91b7f;">
+                                @Model.TotalPrice.ToString("N0") <small style="font-size: 0.6em; color: #666;">VND</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-top: 15px;">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Trạng thái hiện tại</label>
+                            <div class="detail-value">
+                                @if (Model.Status == "Paid")
+                                {<span class="label label-success">Đã thanh toán</span> }
+                                else if (Model.Status == "Cancelled")
+                                { <span class="label label-danger">Đã hủy</span> }
+                                else
+                                { <span class="label label-warning">@Model.Status</span>}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @using (Html.BeginForm("Delete", "BookingsAdmin", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.BookingID)
+
+                    <div class="text-right" style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                        @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn btn-default btn-back", style = "margin-right: 10px;" })
+                        <button type="submit" class="btn btn-danger btn-delete">
+                            <i class="glyphicon glyphicon-trash"></i> Xác nhận Xóa
+                        </button>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

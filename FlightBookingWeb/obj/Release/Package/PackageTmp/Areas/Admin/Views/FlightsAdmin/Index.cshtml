@@ -1,0 +1,140 @@
+﻿@model IEnumerable<FlightBookingWeb.Models.Flight>
+
+@{
+    ViewBag.Title = "Quản lý Chuyến bay";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .tr-expired {
+        background-color: #FCD9C4 !important;
+        opacity: 0.8;
+    }
+    .tr-expired td { color: #999; } 
+    
+    .tr-soldout {
+        background-color: #FFFAB3 !important;
+    }
+
+    .status-badge {
+        font-size: 10px;
+        padding: 3px 6px;
+        border-radius: 4px;
+        font-weight: bold;
+        display: inline-block;
+        margin-top: 4px;
+    }
+    .badge-expired { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+    .badge-soldout { background: #fff8e1; color: #ff8f00; border: 1px solid #ffecb3; }
+    .badge-active { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+</style>
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="create-btn-wrapper">
+        @Html.ActionLink("+ Thêm chuyến bay", "Create", null, new { @class = "btn-create-new" })
+    </div>
+
+    <div class="admin-table-wrapper">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Hãng bay & Số hiệu</th>
+
+                    <th style="width: 30%;">Hành trình</th>
+
+                    <th style="width: 20%;">Thời gian</th>
+
+                    <th style="width: 15%;">Giá vé</th>
+
+                    <th style="width: 10%;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    bool isExpired = item.DepartureTime < DateTime.Now; 
+                    bool isSoldOut = item.AvailableSeats <= 0;         
+
+                    string trClass = "";
+                    if (isExpired) { trClass = "tr-expired"; }
+                    else if (isSoldOut) { trClass = "tr-soldout"; }
+
+
+                    <tr class="@trClass">
+                        <td style="text-align: left;">
+                            <div style="display: flex; align-items: center;">
+                                @if (item.Airline != null && !string.IsNullOrEmpty(item.Airline.LogoUrl))
+                                {
+                                    <img src="@item.Airline.LogoUrl" alt="Logo" style="width: 40px; height: 40px; object-fit: contain; margin-right: 10px; border-radius: 4px; border: 1px solid #eee; background: #fff; padding: 2px;" />
+                                }
+                                <div>
+                                    <div style="font-weight: 700; color: #333;">@item.Airline.AirlineName</div>
+                                    <div style="font-size: 0.9em; color: #d91b7f;">@item.FlightNumber</div>
+
+                                    @if (isExpired)
+                                    {
+                                        <span class="status-badge badge-expired">Đã bay</span>
+                                    }
+                                    else if (isSoldOut)
+                                    {
+                                        <span class="status-badge badge-soldout">Hết vé</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge badge-active">Đang bán</span>
+                                    }
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(item.Promotion))
+                            {
+                                <div style="margin-top: 5px;">
+                                    <span class="label label-danger" style="font-size: 10px;">- @item.Promotion</span>
+                                </div>
+                            }
+                        </td>
+
+                        <td style="text-align: left;">
+                            <div style="font-weight: 600; font-size: 1.1em;">
+                                @item.DepartureAirport.City <span class="glyphicon glyphicon-arrow-right" style="color: #ccc; margin: 0 5px;"></span> @item.ArrivalAirport.City
+                            </div>
+                            <div style="color: #888; font-size: 0.9em;">
+                                @item.DepartureAirport.AirportName <br>
+                                <span class="glyphicon glyphicon-arrow-down" style="font-size: 0.8em; color: #999;"></span> <br>
+                                @item.ArrivalAirport.AirportName
+                            </div>
+                        </td>
+
+                        <td style="text-align: left;">
+                            <div>
+                                <span style="color: #5cb85c; font-weight:bold; width: 30px; display: inline-block;">Đi:</span>
+                                @(item.DepartureTime.HasValue ? item.DepartureTime.Value.ToString("dd/MM HH:mm") : "---")
+                            </div>
+                            <div style="margin-top: 5px;">
+                                <span style="color: #d9534f; font-weight:bold; width: 30px; display: inline-block;">Đến:</span>
+                                @(item.ArrivalTime.HasValue ? item.ArrivalTime.Value.ToString("dd/MM HH:mm") : "---")
+                            </div>
+                        </td>
+
+                        <td>
+                            <strong style="color: #d91b7f; font-size: 1.1em;">@item.Price.ToString("N0")</strong>
+                            <small>VND</small>
+
+                            <div style="margin-top: 5px; font-size: 0.85em; color: #666;">
+                                Còn: <strong>@item.AvailableSeats</strong> ghế
+                            </div>
+                        </td>
+
+                        <td class="action-links" style="white-space: nowrap;">
+                            @Html.ActionLink("Sửa", "Edit", new { id = item.FlightID })
+                            @Html.ActionLink("Chi tiết", "Details", new { id = item.FlightID })
+                            @Html.ActionLink("Xoá", "Delete", new { id = item.FlightID }, new { @class = "delete-link" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

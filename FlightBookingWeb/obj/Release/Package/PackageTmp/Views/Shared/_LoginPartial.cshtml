@@ -1,0 +1,70 @@
+﻿@using Microsoft.AspNet.Identity
+
+@if (Request.IsAuthenticated)
+{
+    <li class="dropdown user-dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+            <span class="glyphicon glyphicon-user avatar-sm"></span>
+            @User.Identity.GetUserName().Split('@')[0]
+            <span class="caret"></span>
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-custom">
+            <li class="dropdown-header-custom">
+                <div class="avatar-lg">
+                    <span class="glyphicon glyphicon-user"></span>
+                </div>
+                <div class="user-info">
+                    <strong>@User.Identity.GetUserName().Split('@')[0]</strong>
+                    <small>@User.Identity.GetUserName()</small>
+                </div>
+            </li>
+            <li role="separator" class="divider"></li>
+            @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+            {
+                <li>
+                    <a href="@Url.Action("Index", "FlightsAdmin", new { area = "Admin" })">
+                        <span class="glyphicon glyphicon-dashboard"></span> Quản lí
+                    </a>
+                </li>
+            }
+            <li>
+                <a href="@Url.Action("Index", "Manage", new { area = ""})">
+                    <span class="glyphicon glyphicon-cog"></span> Hồ sơ
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("Notifications", "Manage", new { area = ""})">
+                    <span class="glyphicon glyphicon-bell"></span> Thông báo
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("Mybookings", "Manage", new { area = ""})">
+                    <span class="glyphicon glyphicon-list-alt"></span> Lịch sử đặt vé
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("MyVouchers", "Voucher", new { area = ""})">
+                    <span class="glyphicon glyphicon-gift"></span> Kho Voucher
+                </a>
+            </li>
+
+            <li class="divider"></li>
+            <li>
+                <a href="javascript:document.getElementById('logoutForm').submit()">
+                    <span class="glyphicon glyphicon-log-out"></span> Đăng xuất
+                </a>
+            </li>
+        </ul>
+    </li>
+}
+else
+{
+    <li class="btn-login">
+        @Html.ActionLink("Đăng nhập", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" })
+    </li>
+    <li class="btn-register">
+        @Html.ActionLink("Đăng ký", "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink" })
+    </li>
+}

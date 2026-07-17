@@ -1,0 +1,138 @@
+﻿/* ==================================
+   PROMO TAG
+===================================== */
+.thumbnail {
+    position: relative;
+}
+
+.promo-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-block;
+    background-color: #d91b7f;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease-in-out;
+    z-index: 2;
+}
+
+.promo-tag:hover {
+    background-color: #b8176a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
+
+select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><polygon points="0,0 10,0 5,6" fill="%23d91b7f"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px auto;
+    padding-right: 30px;
+}
+
+    .voucher-section {
+        background-color: #fdf2f8; 
+        padding-top: 80px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #fce4ec;
+    }
+    .voucher-card {
+        background: #fff;
+        border: 1px border-style: dashed;
+        border-color: #d91b7f;
+        border-radius: 12px;
+        display: flex;
+        overflow: hidden;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.2s;
+    }
+    .voucher-card:hover {
+        transform: translateY(-5px);
+    }
+    .voucher-left {
+        background: #d91b7f;
+        color: #fff;
+        width: 30%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        text-align: center;
+        border-right: 2px dashed #fff;
+    }
+    .voucher-percent {
+        font-size: 1.5em;
+        font-weight: bold;
+    }
+    .voucher-right {
+        padding: 15px;
+        width: 70%;
+        position: relative;
+    }
+    .voucher-right h4 { margin-top: 0; font-weight: bold; color: #333; font-size: 16px; }
+    .voucher-right p { font-size: 12px; color: #666; margin-bottom: 5px; }
+    .voucher-right small { color: #999; display: block; margin-bottom: 10px; }
+    
+    .btn-copy-code {
+        background-color: #fff;
+        border: 1px solid #d91b7f;
+        color: #d91b7f;
+        padding: 2px 10px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: bold;
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+    }
+    .btn-copy-code:hover { background-color: #d91b7f; color: #fff; }
+
+    .thumbnail {
+        height: 100%; 
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+    .thumbnail .caption {
+        flex-grow: 1; 
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .price-wrapper {
+        min-height: 60px; 
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .promo-badge-absolute {
+        position: absolute;
+        top: 10px;
+        left: 0;
+        background-color: #ff3c83;
+        color: white;
+        padding: 5px 10px;
+        font-weight: bold;
+        font-size: 14px;
+        border-radius: 0 20px 20px 0;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        z-index: 10;
+    }
+    
+    .buy-btn-wrapper {
+        margin-top: auto; 
+    }
+

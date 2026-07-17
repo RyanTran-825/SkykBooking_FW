@@ -1,0 +1,85 @@
+﻿@model FlightBookingWeb.Models.Flight
+
+@{
+    ViewBag.Title = "Xóa chuyến bay";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="admin-form-box" style="border-top: 5px solid #dc3545; padding-bottom: 25px;">
+
+                <div class="alert alert-danger text-center" style="margin-bottom: 30px;">
+                    <strong>CẢNH BÁO!</strong> Bạn có chắc chắn muốn xóa chuyến bay số hiệu <strong>@Model.FlightNumber</strong> không?
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">@Html.DisplayNameFor(m => m.FlightNumber)</label>
+                            <div class="detail-value" style="color: #dc3545;">@Model.FlightNumber</div>
+                        </div>
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">Hãng bay</label>
+                            <div class="detail-value" style="display: flex; align-items: center;">
+                                @if (Model.Airline != null && !string.IsNullOrEmpty(Model.Airline.LogoUrl))
+                                {
+                                    <img src="@Model.Airline.LogoUrl" alt="Logo" style="height: 35px; width: auto; margin-right: 10px; border-radius: 4px; border: 1px solid #eee; padding: 2px;" />
+                                }
+                                <span>@(Model.Airline != null ? Model.Airline.AirlineName : "---")</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">Hành trình</label>
+                            <div class="detail-value" style="font-size: 1.1em;">
+                                @Model.DepartureAirport.City <i class="fa fa-arrow-right" style="font-size: 0.8em; color: #999; margin: 0 5px;"></i> @Model.ArrivalAirport.City
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">Thời gian</label>
+                            <div class="detail-value" style="font-size: 1rem; line-height: 1.6;">
+                                <div>
+                                    <span class="label label-success" style="margin-right: 5px;">Đi</span>
+                                    @(Model.DepartureTime.HasValue ? Model.DepartureTime.Value.ToString("dd/MM/yyyy HH:mm") : "---")
+                                </div>
+                                <div>
+                                    <span class="label label-default" style="margin-right: 5px;">Đến</span>
+                                    @(Model.ArrivalTime.HasValue ? Model.ArrivalTime.Value.ToString("dd/MM/yyyy HH:mm") : "---")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">@Html.DisplayNameFor(m => m.Price)</label>
+                            <div class="detail-value" style="color: #d91b7f;">@Model.Price.ToString("N0") VND</div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin-top: 20px; margin-bottom: 20px; border-top: 1px solid #f0f0f0;">
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="text-right" style="margin-top: 20px;">
+                        @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn-back", style = "margin-right: 10px;" })
+
+                        <input type="submit" value="Xác nhận Xóa" class="btn btn-delete" />
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

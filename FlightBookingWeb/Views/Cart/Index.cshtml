@@ -1,0 +1,322 @@
+﻿@model FlightBookingWeb.Models.Booking
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+
+<style>
+
+.quantity-input-group input[type=number]::-webkit-inner-spin-button,
+.quantity-input-group input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.airline-logo {
+    max-width: 180px;
+    height: auto;
+    max-height: 50px;
+    margin-top: 8px;
+    object-fit: contain;
+    display: block;
+}
+
+.quantity-input-group {
+    display: flex;
+    align-items: center;
+    width: 120px; 
+}
+
+.quantity-input-group .btn-qty {
+    width: 34px;
+    height: 34px; 
+    padding: 0;
+    line-height: 32px; 
+    text-align: center;
+    border: 1px solid #ddd; 
+    background-color: #fff; 
+    color: #555; 
+    font-weight: bold;
+    font-size: 1.4em; 
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.quantity-input-group .btn-qty:hover {
+    background-color: #fce4ec; 
+    color: #d91b7f;
+}
+
+.quantity-input-group .btn-qty-decrease {
+    border-radius: 8px 0 0 8px;
+}
+.quantity-input-group .btn-qty-increase {
+    border-radius: 0 8px 8px 0;
+}
+
+.quantity-input-group .form-control-qty {
+    width: 50px; 
+    height: 34px;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-left: none;
+    border-right: none;
+    box-shadow: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    padding: 0;
+    color: #333;
+    background-color: #fff;
+}
+.btn-naked-danger {
+    background: transparent; 
+    border: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.btn-naked-danger .glyphicon-trash {
+    font-size: 1.4em; 
+    color: #dc3545; 
+}
+    
+.btn-naked-danger:hover {
+    background-color: #fce4ec;
+}       
+
+.btn-naked-danger:hover .glyphicon-trash {
+    color: #b8176a; 
+}    
+</style>
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">Giỏ hàng của bạn</h3>
+
+    @if (Model == null || !Model.BookingDetails.Any())
+    {
+        <div id="cart-empty-message" class="alert alert-warning text-center">
+            <h4>Giỏ hàng của bạn đang trống</h4>
+            <p>Hãy tìm kiếm chuyến bay và thêm vào giỏ nhé.</p>
+            @Html.ActionLink("Bắt đầu tìm kiếm", "Index", "Home", null, new { @class = "btn btn-primary" })
+        </div>
+
+        <div id="cart-content-wrapper" style="display: none;">
+            @* nd bảng *@
+        </div>
+    }
+    else
+    {
+        <div id="cart-empty-message" class="alert alert-warning text-center" style="display: none;">
+            <h4>Giỏ hàng của bạn đang trống</h4>
+            <p>Hãy tìm kiếm chuyến bay và thêm vào giỏ nhé.</p>
+            @Html.ActionLink("Bắt đầu tìm kiếm", "Index", "Home", null, new { @class = "btn btn-primary" })
+        </div>
+
+        <div id="cart-content-wrapper">
+            <table class="table table-hover" style="background-color: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                <thead>
+                    <tr style="border-bottom: 2px solid #f0f0f0;">
+                        <th style="padding: 20px; width: 5%;">
+                            <input type="checkbox" id="check-all" />
+                        </th>
+                        <th style="padding: 20px; width: 25%;">Chuyến bay</th>
+                        <th style="padding: 20px; width: 15%;">Hãng bay</th>
+                        <th style="padding: 20px; width: 15%;" class="text-center">Số lượng</th>
+                        <th style="padding: 20px; width: 15%;" class="text-right">Đơn giá</th>
+                        <th style="padding: 20px; width: 15%;" class="text-right">Thành tiền</th>
+                        <th style="padding: 20px; width: 10%;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.BookingDetails.Where(d => !d.IsPaid))
+                    {
+                        <tr id="cart-row-@item.BookingDetailID">
+                            <td style="padding: 20px; vertical-align: middle;">
+                                <input type="checkbox" class="check-item"
+                                       data-price="@item.UnitPrice"
+                                       data-detail-id="@item.BookingDetailID" />
+                            </td>
+                            <td style="padding: 20px; vertical-align: middle;">
+                                <strong>@item.Flight.DepartureAirport.City - @item.Flight.ArrivalAirport.City</strong>
+                                <br />
+                                <small>Đi: @item.Flight.DepartureTime.Value.ToString("g")</small>
+                                <br />
+                                <small>Đến: @item.Flight.ArrivalTime.Value.ToString("g")</small>
+                            </td>
+                            <td style="padding: 20px; vertical-align: middle;">
+                                @item.Flight.Airline.AirlineName
+                                @if (!string.IsNullOrEmpty(item.Flight.Airline.LogoUrl))
+                                {
+                                    <br />
+                                    <img src="@item.Flight.Airline.LogoUrl" alt="@item.Flight.Airline.AirlineName" class="airline-logo" />
+                                }
+                            </td>
+                            <td style="padding: 20px; vertical-align: middle;" class="text-center">
+                                <div class="quantity-input-group">
+                                    <button class="btn btn-qty btn-qty-decrease" data-detail-id="@item.BookingDetailID">-</button>
+                                    <input type="number" class="form-control-qty" id="quantity-@item.BookingDetailID" value="@item.Quantity" readonly>
+                                    <button class="btn btn-qty btn-qty-increase" data-detail-id="@item.BookingDetailID">+</button>
+                                </div>
+                            </td>
+                            <td style="padding: 20px; vertical-align: middle;" class="text-right">@item.UnitPrice.ToString("N0") VND</td>
+                            <td style="padding: 20px; vertical-align: middle;" class="text-right">
+                                <strong id="item-total-@item.BookingDetailID">@((item.UnitPrice * item.Quantity).ToString("N0")) VND</strong>
+                            </td>
+                            <td style="padding: 20px; vertical-align: middle;" class="text-right">
+                                @using (Html.BeginForm("RemoveFromCart", "Cart", new { detailId = item.BookingDetailID }, FormMethod.Post))
+                                {
+                                    <button type="submit" class="btn btn-naked-danger">
+                                        <span class="glyphicon glyphicon-trash"></span>
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr style="border-top: 2px solid #333;">
+                        <td colspan="5" class="text-right"><h4 style="margin-top: 15px;">Tổng cộng:</h4></td>
+                        <td class="text-right">
+                            <h4 style="color: red; margin-top: 15px;">
+                                <strong id="cart-total-price">0 VND</strong>
+                            </h4>
+                        </td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="text-right">
+                @Html.ActionLink("Tiếp tục xem chuyến bay", "Index", "Flights", null, new { @class = "sort-link" })
+                <form action="@Url.Action("Index", "Checkout")" method="post" id="checkout-form" style="display: inline-block; margin-left: 10px">
+                    <input type="hidden" name="selectedIds" id="selectedIds" />
+                    <button type="submit" class="sort-link active">
+                        Tiến hành Thanh toán
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+
+            function updateCartQuantity(detailId, newQuantity) {
+
+
+                $.post('@Url.Action("UpdateQuantity", "Cart")', { detailId: detailId, newQuantity: newQuantity })
+                    .done(function (response) {
+                        if (response.success) {
+
+                            if (response.deleted) {
+                                $('#cart-row-' + detailId).fadeOut(500, function() {
+                                    $(this).remove();
+                                    if ($('tbody tr').length === 0) {
+                                        $('#cart-content-wrapper').hide();
+                                        $('#cart-empty-message').show();
+                                    }
+                                });
+                            } else {
+                                $('#quantity-' + detailId).val(response.newQuantity);
+                                $('#item-total-' + detailId).text(response.itemTotalPrice + ' VND');
+                            }
+
+                            $('#cart-total-price').text(response.cartTotalPrice + ' VND');
+                            $('#cart-badge-count').text(response.cartCount);
+                            if (response.cartCount == 0) {
+                                 $('#cart-badge-count').hide();
+                            } else {
+                                 $('#cart-badge-count').show();
+                            }
+
+                        } else {
+                            alert(response.message);
+                        }
+                    })
+                    .fail(function () {
+                        alert("Đã xảy ra lỗi kết nối. Vui lòng tải lại trang.");
+                    });
+            }
+
+            $('.btn-qty-increase').on('click', function () {
+                var detailId = $(this).data('detail-id');
+                var $input = $('#quantity-' + detailId);
+                var newQuantity = parseInt($input.val()) + 1;
+
+                $input.val(newQuantity); 
+                updateCartQuantity(detailId, newQuantity);
+            });
+
+            $('.btn-qty-decrease').on('click', function () {
+                var detailId = $(this).data('detail-id');
+                var $input = $('#quantity-' + detailId);
+                var newQuantity = parseInt($input.val()) - 1;
+
+                if (newQuantity < 0) {
+                    newQuantity = 0; 
+                }
+
+                $input.val(newQuantity); 
+                updateCartQuantity(detailId, newQuantity);
+            });
+
+            $('#check-all').on('click', function() {
+                $('.check-item').prop('checked', this.checked);
+            });
+
+            $('.check-item').on('click', function() {
+                if ($('.check-item:checked').length == $('.check-item').length) {
+                    $('#check-all').prop('checked', true);
+                } else {
+                    $('#check-all').prop('checked', false);
+                }
+            });
+        });
+        // Tính tổng tiền theo checkbox
+        function calculateCheckedTotal() {
+            let total = 0;
+            $('.check-item:checked').each(function () {
+                let price = parseFloat($(this).data('price'));
+                let detailId = $(this).data('detail-id');
+                let qty = parseInt($('#quantity-' + detailId).val());
+                total += price * qty;
+            });
+            $('#cart-total-price').text(total.toLocaleString() + ' VND');
+        }
+
+        $(document).ready(function () {
+            // tick checkbox cập nhật tổng
+            $('.check-item').on('change', calculateCheckedTotal);
+
+            $('#check-all').on('change', function () {
+                $('.check-item').prop('checked', this.checked);
+                calculateCheckedTotal();
+            });
+
+            // tăng/giảm số lượng
+            $('.btn-qty-increase, .btn-qty-decrease').on('click', function () {
+                let detailId = $(this).data('detail-id');
+                let qty = parseInt($('#quantity-' + detailId).val());
+                calculateCheckedTotal();
+            });
+        });
+        $('#checkout-form').on('submit', function () {
+            let selected = [];
+
+            $('.check-item:checked').each(function () {
+                selected.push($(this).data('detail-id'));
+            });
+
+            if (selected.length === 0) {
+                alert("Vui lòng chọn ít nhất 1 vé để thanh toán.");
+                return false;
+            }
+
+            $('#selectedIds').val(selected.join(','));
+        });
+
+    </script>
+}

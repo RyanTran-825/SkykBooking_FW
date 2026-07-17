@@ -1,0 +1,202 @@
+﻿@model FlightBookingWeb.Models.ManageLoginsViewModel
+@using Microsoft.Owin.Security
+@{
+    ViewBag.Title = "Quản lý Đăng nhập bên ngoài"; 
+}
+
+<style>
+    :root {
+        --primary-pink: #ff9a9e;
+        --secondary-pink: #fecfef;
+        --deep-pink: #FF1493;
+        --text-color: #555;
+        --bg-soft: #fff0f5;
+    }
+
+    .profile-card {
+        background: #ffffff;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+        padding: 40px;
+        max-width: 800px;
+        margin: 100px auto;
+    }
+
+    h2#title {
+        color: var(--deep-pink);
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    h4 {
+        color: var(--text-color);
+        font-weight: 600;
+        margin-top: 30px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .text-success {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 15px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .table-custom {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+        .table-custom tr {
+            background-color: #fffbfc;
+        }
+
+        .table-custom td {
+            padding: 20px;
+            border-top: 1px solid #ffe6ea;
+            border-bottom: 1px solid #ffe6ea;
+            vertical-align: middle;
+        }
+
+        .table-custom tr td:first-child {
+            border-left: 1px solid #ffe6ea;
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+            font-size: 1.1em;
+        }
+
+        .table-custom tr td:last-child {
+            border-right: 1px solid #ffe6ea;
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+            text-align: right;
+        }
+
+    .btn-remove {
+        background-color: #fff;
+        border: 2px solid #ffcccc;
+        color: #ff6b6b;
+        border-radius: 20px;
+        padding: 5px 20px;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+        .btn-remove:hover {
+            background-color: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+
+    .btn-social {
+        display: inline-block;
+        padding: 10px 30px;
+        background-image: linear-gradient(135deg, var(--primary-pink) 0%, var(--deep-pink) 100%);
+        color: white !important;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        margin: 5px;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        transition: all 0.3s;
+    }
+
+        .btn-social:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+        }
+
+    #socialLoginList p {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+</style>
+
+<main aria-labelledby="title">
+    <div class="profile-card">
+        <h2 id="title">@ViewBag.Title</h2>
+
+        @if (!string.IsNullOrEmpty(ViewBag.StatusMessage))
+        {
+            <p class="text-success">@ViewBag.StatusMessage</p>
+        }
+
+        @{
+            var loginProviders = Context.GetOwinContext().Authentication.GetExternalAuthenticationTypes();
+            if (loginProviders.Count() == 0)
+            {
+                <div style="text-align: center; color: #777;">
+                    <p>
+                        Hiện tại không có dịch vụ đăng nhập bên ngoài nào được cấu hình.
+                        Vui lòng tham khảo <a href="https://go.microsoft.com/fwlink/?LinkId=313242" style="color: var(--deep-pink);">bài viết này</a>
+                        để biết chi tiết về cách thiết lập ứng dụng ASP.NET này để hỗ trợ đăng nhập qua các dịch vụ bên ngoài.
+                    </p>
+                </div>
+            }
+            else
+            {
+                if (Model.CurrentLogins.Count > 0)
+                {
+                    <h4>Đăng nhập đã liên kết</h4>
+                    <table class="table-custom">
+                        <tbody>
+                            @foreach (var account in Model.CurrentLogins)
+                            {
+                                <tr>
+                                    <td>@account.LoginProvider</td>
+                                    <td>
+                                        @if (ViewBag.ShowRemoveButton)
+                                        {
+                                            using (Html.BeginForm("RemoveLogin", "Manage"))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div>
+                                                    @Html.Hidden("loginProvider", account.LoginProvider)
+                                                    @Html.Hidden("providerKey", account.ProviderKey)
+                                                    <input type="submit" class="btn btn-remove" value="Xóa bỏ" title="Xóa liên kết @account.LoginProvider này khỏi tài khoản của bạn" />
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            @: &nbsp;
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+                if (Model.OtherLogins.Count > 0)
+                {
+                    <h4>Thêm dịch vụ đăng nhập khác</h4>
+                    using (Html.BeginForm("LinkLogin", "Manage"))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div id="socialLoginList">
+                            <p>
+                                @foreach (AuthenticationDescription p in Model.OtherLogins)
+                                {
+                                    <button type="submit" class="btn btn-social" id="@p.AuthenticationType" name="provider" value="@p.AuthenticationType" title="Đăng nhập bằng tài khoản @p.Caption của bạn">
+                                        Liên kết @p.AuthenticationType
+                                    </button>
+                                }
+                            </p>
+                        </div>
+                    }
+                }
+            }
+        }
+    </div>
+</main>

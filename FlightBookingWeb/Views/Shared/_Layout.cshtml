@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/site.css")
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css" />
+    <link rel="icon" href="@Url.Content("~/IMG/D.png")" type="image/png" />
+    <link rel="shortcut icon" href="@Url.Content("~/IMG/D.png")" type="image/png" />
+
+</head>
+<body class="site-wrapper">
+
+    <nav class="navbar navbar-default navbar-fixed-top" id="mainNavbar">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-main" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="@Url.Action("Index", "Home", new { area = "" })" class="navbar-brand">Air<span>Dino</span></a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbar-collapse-main">
+                <ul class="nav navbar-nav main-menu">
+                    <li>@Html.ActionLink("Trang chủ", "Index", "Home")</li>
+                    <li>@Html.ActionLink("Vé máy bay", "Index", "Flights")</li>
+                    <li>@Html.ActionLink("Khuyến mãi", "Contact", "Home")</li>
+                    <li>@Html.ActionLink("Hỗ trợ", "About", "Home")</li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right right-menu">
+                    <li id="cart-icon-wrapper">
+                        @{ Html.RenderAction("CartIcon", "Cart"); }
+                    </li>
+                    @Html.Partial("_LoginPartial")
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div id="toast-notification" style="display: none;">
+            <span class="glyphicon"></span>
+            <span id="toast-message"></span>
+        </div>
+
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3>Air<span>Dino</span></h3>
+                    <p>Website đặt vé chuyên dụng<br>Uy tín hàng đầu HUIT</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Liên kết nhanh</h4>
+                    <ul class="footer-links">
+                        <li>@Html.ActionLink("Vé máy bay", "Index", "Flights")</li>
+                        <li>@Html.ActionLink("Khuyến mãi", "Contact", "Home")</li>
+                        <li>@Html.ActionLink("Hỗ trợ", "About", "Home")</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4>Theo dõi chúng tôi</h4>
+                    <p>
+                        <a href="#" class="social-icon">Facebook</a> |
+                        <a href="#" class="social-icon">Instagram</a>
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <hr>
+                    <p>&copy; @DateTime.Now.Year - AirDino Dự án bán vé máy bay</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+
+<script>
+    $(document).ready(function () {
+
+        function showToast(message, isError) {
+            var $toast = $('#toast-notification');
+            var $icon = $toast.find('.glyphicon');
+
+            $('#toast-message').text(message);
+
+            if (isError) {
+                $icon.attr('class', 'glyphicon glyphicon-exclamation-sign error-icon');
+            } else {
+                $icon.attr('class', 'glyphicon glyphicon-ok-sign success-icon');
+            }
+
+            $toast.fadeIn().delay(3000).fadeOut();
+        }
+
+        var $nav = $('#mainNavbar');
+        if ($('body').hasClass('is-homepage')) {
+            function checkScroll() {
+                if ($(this).scrollTop() > 50) { $nav.addClass('navbar-scrolled'); }
+                else { $nav.removeClass('navbar-scrolled'); }
+            }
+            $(window).scroll(checkScroll);
+            checkScroll();
+        } else {
+            $nav.addClass('navbar-scrolled');
+        }
+
+        $(document).on('submit', '.form-add-to-cart-ajax', function (e) {
+
+            e.preventDefault();
+            var $form = $(this);
+            var url = $form.attr('action');
+            var data = $form.serialize();
+
+            var $productImage = $form.closest('.flight-card').find('.product-image');
+            var $cartIcon = $('#cart-icon-wrapper');
+
+            $.post(url, data, function (response) {
+                if (response.success) {
+
+                    if ($productImage.length > 0 && $cartIcon.length > 0) {
+
+                        var $clone = $productImage.clone()
+                            .addClass('fly-to-cart-clone')
+                            .css({
+                                top: $productImage.offset().top - $(window).scrollTop(),
+                                left: $productImage.offset().left - $(window).scrollLeft()
+                            });
+
+                        $('body').append($clone);
+
+                        var cartOffset = $cartIcon.offset();
+                        var targetTop = cartOffset.top - $(window).scrollTop() + 10;
+                        var targetLeft = cartOffset.left - $(window).scrollLeft() + 10;
+
+                        $clone.animate({
+                            top: targetTop,
+                            left: targetLeft,
+                            width: 20,
+                            height: 20,
+                            opacity: 0.3
+                        },
+                        800,
+                        'swing',
+                        function () {
+                            $(this).remove();
+                            $('#cart-badge-count').text(response.cartCount).show();
+                            showToast(response.message, false);
+                        });
+
+                    } else {
+                        $('#cart-badge-count').text(response.cartCount).show();
+                        showToast(response.message, false);
+                    }
+                }
+                else {
+                    if (response.redirectToLogin) {
+                        showToast(response.message, true);
+                        setTimeout(function() {
+                             window.location.href = '@Url.Action("Login", "Account")?returnUrl=' + window.location.pathname;
+                         }, 2000);
+                    } else {
+                        showToast(response.message, true);
+                    }
+                }
+            }).fail(function() {
+                 showToast("Lỗi máy chủ, không thể thêm vào giỏ.", true);
+            });
+        });
+
+        $(document).on('click', '#cart-icon-link-unauthenticated', function (e) {
+            e.preventDefault();
+
+            showToast("Đăng nhập để xem giỏ hàng", true);
+
+            setTimeout(function () {
+                window.location.href = '@Url.Action("Login", "Account")?returnUrl=@Url.Action("Index", "Cart")';
+            }, 1000);
+        });
+
+        $(".autocomplete-airport").autocomplete({
+    source: function (request, response) {
+        $.ajax({
+            url: "@Url.Action("SearchAirports", "Home")",
+            dataType: "json",
+            data: {
+                term: request.term
+            },
+            success: function (data) {
+                response(data);
+            }
+        });
+    },
+    minLength: 2,
+    select: function (event, ui) {
+        $(this).val(ui.item.value);
+        return false;
+    }
+});
+
+    });
+    function updateCartBadge(cartCount) {
+    var $badge = $('#cart-badge-count');
+    $badge.text(cartCount);
+
+    if (cartCount <= 0) {
+        $badge.hide();
+    } else {
+        $badge.show();
+    }
+}
+
+$.post(url, data, function (response) {
+    if (response.success) {
+        updateCartBadge(response.cartCount);
+        showToast(response.message, false);
+    } else {
+        if (response.redirectToLogin) {
+            showToast(response.message, true);
+            setTimeout(function() {
+                window.location.href = '@Url.Action("Login", "Account")?returnUrl=' + window.location.pathname;
+            }, 2000);
+        } else {
+            showToast(response.message, true);
+        }
+    }
+});
+</script>
+
+    @if (Request.IsAuthenticated)
+    {
+        using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+        {
+            @Html.AntiForgeryToken()
+        }
+    }
+</body>
+</html>

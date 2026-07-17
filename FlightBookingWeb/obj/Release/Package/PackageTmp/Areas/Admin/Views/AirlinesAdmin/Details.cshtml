@@ -1,0 +1,55 @@
+﻿@model FlightBookingWeb.Models.Airline
+
+@{
+    ViewBag.Title = "Chi tiết hãng bay";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="admin-form-box">
+
+                <div class="row display-flex-center">
+                    <div class="col-md-5 text-center">
+                        <div class="detail-image-wrapper">
+                            @if (!string.IsNullOrEmpty(Model.LogoUrl))
+                            {
+                                <img src="@Model.LogoUrl" alt="@Model.AirlineName" class="img-responsive detail-logo" />
+                            }
+                            else
+                            {
+                                <div class="no-image-placeholder">
+                                    <span class="glyphicon glyphicon-picture"></span>
+                                    <p>Chưa có Logo</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-md-7">
+                        <div class="detail-info-group">
+                            <label class="detail-label">@Html.DisplayNameFor(model => model.AirlineName)</label>
+                            <div class="detail-value">@Model.AirlineName</div>
+                        </div>
+
+                        <div class="detail-info-group">
+                            <label class="detail-label">ID Hãng bay</label>
+                            <div class="detail-value">#@Model.AirlineID</div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin-top: 30px; margin-bottom: 20px; border-top: 1px solid #f0f0f0;">
+
+                <div class="text-right actions-right">
+                    @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn-back", style = "margin-left: 10px;" })
+                    @Html.ActionLink("Sửa thông tin", "Edit", new { id = Model.AirlineID }, new { @class = "btn btn-create" })
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

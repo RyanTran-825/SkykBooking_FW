@@ -1,0 +1,52 @@
+﻿@model FlightBookingWeb.Models.ApplicationUser
+
+@{
+    ViewBag.Title = "Xóa người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container product-list-section">
+    <h3 class="section-title-center">@ViewBag.Title</h3>
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="admin-form-box" style="border-top: 5px solid #dc3545; padding-bottom: 25px;">
+
+                <div class="alert alert-danger text-center" style="margin-bottom: 30px;">
+                    <strong>CẢNH BÁO!</strong> Bạn có chắc chắn muốn xóa tài khoản <strong>@Model.UserName</strong> không?
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-info-group">
+                            <label class="detail-label">@Html.DisplayNameFor(model => model.Email)</label>
+                            <div class="detail-value" style="color: #444;">@Model.Email</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-info-group">
+                            <label class="detail-label">Quyền hạn</label>
+                            <div class="detail-value" style="color: #dc3545;">
+                                @ViewBag.RoleName
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin-top: 30px; margin-bottom: 20px; border-top: 1px solid #f0f0f0;">
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="text-right" style="margin-top: 30px;">
+                        @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn-back", style = "margin-right: 10px;" })
+
+                        <input type="submit" value="Xác nhận Xóa" class="btn btn-delete" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
